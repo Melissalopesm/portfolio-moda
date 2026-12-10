@@ -1,0 +1,53 @@
+/* Ajustes da versão aprovada (Cereja e rosa). */
+.final { --creme: #fff8f4; --vermelho: #d3223f; background: var(--creme); }
+
+/* Capa: foto reta, de ponta a ponta na metade direita */
+.final .capa { grid-template-columns: 1fr 1fr; gap: 0; padding: 0; align-items: stretch; min-height: 86vh; }
+.final .chamada { justify-content: center; padding: 6vh 4vw 10vh 5vw; }
+.final .foto { background: var(--vermelho); color: var(--creme); display: grid; place-items: center; font-weight: 700; min-height: 420px; overflow: hidden; }
+.final .foto img { width: 100%; height: 100%; object-fit: cover; }
+.final .fita { margin-top: -26px; transform: rotate(-1.5deg); }
+
+/* Coleções: lookbook com uma peça grande e duas menores */
+.final #colecoes { padding: 3rem 0 0; background: var(--creme); }
+.final .colecao.colecao { background: var(--creme); margin: 0; border-radius: 0; padding: 5rem 5vw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); gap: 4vw; align-items: start; counter-increment: colecao; }
+.final #colecoes { counter-reset: colecao; }
+.final .colecao + .colecao { border-top: 2px solid var(--texto); background-image: repeating-linear-gradient(90deg, var(--texto) 0 2px, transparent 2px 14px); background-size: 100% 12px; background-repeat: no-repeat; }
+.final .cabeca { position: sticky; top: 100px; margin: 0; }
+.final .cabeca::before { content: counter(colecao, decimal-leading-zero); font: 400 5rem "Young Serif", serif; color: var(--vermelho); line-height: 1; }
+.final .cabeca h2 { font-size: clamp(2.2rem, 4vw, 3.6rem); }
+.final .materiais { border: 0; justify-self: start; background: #ffd23f; padding: .35rem .9rem; font-weight: 700; font-size: .85rem; }
+.final .grade { grid-template-columns: 1.5fr 1fr; gap: 1.2rem; }
+.final .peca.peca { background: none; border: 0; border-radius: 0; padding: 0; transform: none; text-align: left; display: flex; flex-direction: column; }
+.final .peca:first-child { grid-row: span 2; }
+.final .peca .amostra, .final .peca img { border-radius: 0; margin: 0; aspect-ratio: 4 / 3; transition: filter .2s; }
+.final .peca:first-child .amostra, .final .peca:first-child img { aspect-ratio: auto; flex: 1; min-height: 0; }
+.final .peca span { padding: .6rem 0 0; border-bottom: 2px solid transparent; align-self: flex-start; }
+.final .peca:hover .amostra, .final .peca:hover img { filter: brightness(1.08); }
+.final .peca:hover span { border-color: currentColor; }
+
+/* Processo: linha do tempo sobre uma fita */
+.final .bloco { background: var(--creme); }
+.final #processo { background: #ffd5de; }
+.final .passos { gap: 0; border-top: 2px solid var(--texto); background: #ffd23f; padding: 0; }
+.final .passos.passos li { background: #ffd23f repeating-linear-gradient(90deg, var(--texto) 0 2px, transparent 2px 14px) top / 100% 14px no-repeat; border: 0; border-radius: 0; padding: 2.2rem 1.4rem 1.6rem; }
+.final .passos li::before { color: var(--vermelho); }
+
+/* Sobre e contato */
+.final .sobre.sobre { background: var(--vermelho); color: var(--creme); display: grid; grid-template-columns: 1fr 2.2fr; gap: 4vw; }
+.final .sobre h2 { color: #ffd23f; }
+.final .sobre p { margin: 0; font-family: "Young Serif", serif; max-width: 30ch; }
+.final .contato.contato { background: #ffd5de; text-align: center; }
+.final .contato .links { justify-content: center; }
+.final footer { text-align: center; }
+
+@media (max-width: 800px) {
+  .final .capa, .final .colecao.colecao, .final .sobre.sobre { grid-template-columns: 1fr; }
+  .final .chamada { padding-top: 3rem; }
+  .final .cabeca { position: static; }
+  .final .grade { grid-template-columns: 1fr 1fr; }
+  .final .peca:first-child { grid-row: auto; grid-column: span 2; }
+  .final .peca:first-child .amostra, .final .peca:first-child img { aspect-ratio: 4 / 3; flex: none; }
+  .final .peca .amostra, .final .peca img { aspect-ratio: 3 / 4; }
+}
+.final { overflow-x: clip; }

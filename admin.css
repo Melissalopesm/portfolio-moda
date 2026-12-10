@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { max-width: 720px; margin: 0 auto; padding: 24px 16px 110px; background: #fff8f4; color: #121012; font: 1rem/1.5 system-ui, sans-serif; }
+[hidden] { display: none !important; }
+#aviso { position: sticky; top: 0; z-index: 2; background: #ffd23f; padding: .6rem .9rem; border-radius: 8px; font-weight: 600; }
+#aviso:empty { display: none; }
+label { display: block; font-weight: 600; margin-bottom: .8rem; }
+input, textarea { display: block; width: 100%; font: inherit; font-weight: 400; margin-top: .25rem; padding: .6rem; border: 1px solid #bbb; border-radius: 8px; background: #fff; }
+textarea { min-height: 90px; }
+fieldset { border: 2px dashed #e0213f; border-radius: 12px; padding: 1rem; margin: 0 0 1.2rem; min-width: 0; }
+legend { font-weight: 800; padding: 0 .4rem; }
+button { font: inherit; font-weight: 600; background: #e0213f; color: #fff; border: 2px solid #e0213f; border-radius: 99px; padding: .6rem 1.3rem; cursor: pointer; margin: 0 .5rem .5rem 0; }
+button.claro { background: transparent; color: #121012; border-color: #121012; font-size: .9rem; padding: .35rem .9rem; }
+.foto img { display: block; max-width: 180px; border-radius: 8px; margin-bottom: .6rem; }
+.foto { margin-bottom: .8rem; }
+.barra { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #ddd; padding: .8rem 16px .3rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .6rem; }

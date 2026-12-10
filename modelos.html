@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escolha o modelo</title>
+<style>
+  body { margin: 0; padding: 2rem 4vw; font-family: system-ui, sans-serif; background: #e9e7e4; color: #1c1c1c; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  article { background: #fff; border-radius: 12px; overflow: hidden; }
+  .tela { aspect-ratio: 4 / 5; overflow: hidden; container-type: inline-size; }
+  iframe { width: 1000px; height: 1250px; border: 0; transform-origin: 0 0; transform: scale(calc(100cqw / 1000px)); pointer-events: none; }
+  div.texto { padding: 1rem 1.2rem 1.4rem; }
+  h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
+  a { font-weight: 700; color: inherit; }
+</style>
+</head>
+<body>
+<h1>Qual modelo você aprova?</h1>
+<main>
+  <article><div class="tela"><iframe src="modelo-1.html" title="Prévia do modelo 1" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>1 · Revista</h2><p>Branco e preto, letras de revista de moda.</p><a href="modelo-1.html">Abrir modelo 1</a></div></article>
+  <article><div class="tela"><iframe src="modelo-2.html" title="Prévia do modelo 2" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>2 · Ateliê de modelagem</h2><p>Papel de molde, linhas pontilhadas de costura.</p><a href="modelo-2.html">Abrir modelo 2</a></div></article>
+  <article><div class="tela"><iframe src="modelo-3.html" title="Prévia do modelo 3" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>3 · Galeria escura</h2><p>Fundo escuro, peças grandes que deslizam para o lado.</p><a href="modelo-3.html">Abrir modelo 3</a></div></article>
+</main>
+</body>
+</html>

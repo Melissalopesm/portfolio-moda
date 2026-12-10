@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escolha o modelo</title>
+<style>
+  body { margin: 0; padding: 2rem 4vw; font-family: system-ui, sans-serif; background: #e9e7e4; color: #1c1c1c; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  article { background: #fff; border-radius: 12px; overflow: hidden; }
+  .tela { aspect-ratio: 4 / 5; overflow: hidden; container-type: inline-size; }
+  iframe { width: 1000px; height: 1250px; border: 0; transform-origin: 0 0; transform: scale(calc(100cqw / 1000px)); pointer-events: none; }
+  div.texto { padding: 1rem 1.2rem 1.4rem; }
+  h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
+  a { font-weight: 700; color: inherit; }
+</style>
+</head>
+<body>
+<h1>Qual modelo você aprova?</h1>
+<main>
+  <article><div class="tela"><iframe src="opcao-1.html" title="Prévia 1" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>1 · Vitrine</h2><p>Título no centro e três fotos; coleções centralizadas.</p><a href="opcao-1.html">Abrir modelo 1</a></div></article>
+  <article><div class="tela"><iframe src="opcao-2.html" title="Prévia 2" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>2 · Fitas cruzadas</h2><p>Seu nome gigante, duas fitas em X e peças que deslizam.</p><a href="opcao-2.html">Abrir modelo 2</a></div></article>
+  <article><div class="tela"><iframe src="opcao-3.html" title="Prévia 3" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>3 · Etiqueta</h2><p>Foto na tela inteira com o texto num cartão; peças grandes.</p><a href="opcao-3.html">Abrir modelo 3</a></div></article>
+  <article><div class="tela"><iframe src="opcao-4.html" title="Prévia 4" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>4 · Papel de molde</h2><p>Quadriculado, fita na lateral e peças em lista.</p><a href="opcao-4.html">Abrir modelo 4</a></div></article>
+  <article><div class="tela"><iframe src="opcao-5.html" title="Prévia 5" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>5 · Blocos</h2><p>Capa e coleções montadas em quadros coloridos.</p><a href="opcao-5.html">Abrir modelo 5</a></div></article>
+  <article><div class="tela"><iframe src="opcao-6.html" title="Prévia 6" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>6 · Zigue-zague</h2><p>Título enorme e coleções alternando de lado.</p><a href="opcao-6.html">Abrir modelo 6</a></div></article>
+</main>
+</body>
+</html>

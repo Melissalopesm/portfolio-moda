@@ -1,0 +1,58 @@
+:root {
+  --fundo: #f6f0e4;
+  --texto: #1c1418;
+  --vinho: #5c1030;
+  --ouro: #d4a64a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body { background: var(--fundo); color: var(--texto); font: 400 1.05rem/1.55 "Bricolage Grotesque", system-ui, sans-serif; }
+h1, h2, h3, .marca { font-weight: 800; line-height: .98; letter-spacing: -.03em; }
+h2 { font-size: clamp(2.4rem, 7vw, 5rem); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+
+.topo { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; justify-content: space-between; align-items: center; padding: 1rem 5vw; background: var(--texto); color: var(--fundo); }
+.marca { font-size: 1.5rem; text-decoration: none; }
+nav { display: flex; gap: 1.2rem; }
+nav a { text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+
+.capa { background: var(--vinho); color: var(--fundo); min-height: 80vh; padding: 12vh 5vw; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 1.5rem; overflow: hidden; position: relative; }
+.capa::after { content: ""; position: absolute; width: 46vw; aspect-ratio: 1; right: -12vw; bottom: -14vw; border-radius: 50%; background: var(--ouro); }
+.capa .botao { background: var(--ouro); color: var(--texto); }
+.capa > * { position: relative; z-index: 1; }
+h1 { font-size: clamp(3.2rem, 12vw, 10rem); max-width: 9ch; }
+.kicker { text-transform: uppercase; letter-spacing: .18em; font-size: .85rem; font-weight: 800; }
+.resumo { font-size: 1.3rem; max-width: 32ch; }
+.botao { display: inline-block; background: var(--texto); color: var(--fundo); padding: .9rem 1.6rem; border-radius: 99px; text-decoration: none; font-weight: 800; }
+
+.colecao { background: var(--cor); color: var(--tinta); padding: 6rem 5vw; }
+.cabeca { max-width: 640px; display: grid; gap: .9rem; margin-bottom: 2.5rem; }
+.materiais { border-top: 2px solid; padding-top: .6rem; font-size: .95rem; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.2rem; }
+.peca { border: 0; background: var(--fundo); color: var(--texto); font: inherit; font-weight: 800; text-align: left; border-radius: 120px 120px 12px 12px; padding: 0 0 .9rem; overflow: hidden; cursor: zoom-in; transition: transform .25s; }
+.peca:hover { transform: translateY(-8px) rotate(-1deg); }
+.peca img, .peca .amostra { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; margin-bottom: .9rem; }
+.peca span { padding: 0 1rem; }
+/* Amostras de tecido: pregas, cetim e trama, no lugar das fotos. */
+.amostra { aspect-ratio: 3 / 4; background-color: var(--cor); background-image: repeating-linear-gradient(100deg, rgb(0 0 0 / .32) 0, rgb(255 255 255 / .14) 11%, rgb(0 0 0 / .08) 17%, rgb(0 0 0 / .32) 23%); }
+.peca:nth-child(3n+2) .amostra { background-image: linear-gradient(155deg, rgb(0 0 0 / .35), rgb(255 255 255 / .28) 38%, rgb(0 0 0 / .18) 52%, rgb(255 255 255 / .16) 70%, rgb(0 0 0 / .38)); }
+.peca:nth-child(3n) .amostra { background-image: repeating-linear-gradient(45deg, rgb(255 255 255 / .1) 0 3px, transparent 3px 9px), repeating-linear-gradient(-45deg, rgb(0 0 0 / .18) 0 3px, transparent 3px 9px); }
+
+.bloco { padding: 6rem 5vw; }
+.passos { list-style: none; counter-reset: n; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 2rem; margin-top: 2.5rem; }
+.passos li { counter-increment: n; border-top: 6px solid var(--ouro); padding-top: 1rem; }
+.passos li::before { content: counter(n, decimal-leading-zero); color: var(--vinho); font-weight: 800; font-size: 2.5rem; }
+.passos h3 { font-size: 1.5rem; margin: .4rem 0; }
+.sobre { background: var(--vinho); color: var(--fundo); }
+.sobre p { font-size: clamp(1.3rem, 2.5vw, 2rem); max-width: 34ch; margin-top: 1.5rem; }
+.links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+
+dialog { margin: auto; border: 0; border-radius: 16px; padding: 1rem; width: min(520px, 92vw); background: var(--fundo); color: var(--texto); }
+dialog::backdrop { background: rgb(28 20 24 / .85); }
+.quadro img, .quadro .amostra { display: block; width: 100%; max-height: 70vh; object-fit: contain; }
+figcaption { font-weight: 800; margin-top: .6rem; }
+.fechar { display: block; margin-left: auto; margin-bottom: .6rem; font: inherit; border: 2px solid; background: none; color: inherit; border-radius: 99px; padding: .2rem .9rem; cursor: pointer; }
+footer { background: var(--texto); color: var(--fundo); padding: 2rem 5vw; }

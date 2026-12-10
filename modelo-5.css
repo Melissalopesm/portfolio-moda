@@ -1,0 +1,54 @@
+.vibrante { --fundo: #fbf7ee; --texto: #1d1a22; --lima: #d6f45f; --lilas: #ebc8f2; --uva: #7b3f98; --coral: #ff8f6b; font-family: "DM Sans", system-ui, sans-serif; }
+.vibrante :is(h1, h2, h3, .marca) { font-family: "Young Serif", Georgia, serif; font-weight: 400; letter-spacing: -.02em; line-height: 1.04; }
+.vibrante .topo { background: var(--lilas); color: var(--texto); }
+.vibrante .marca { background: var(--texto); color: var(--fundo); border-radius: 999px; padding: .35rem 1.1rem .5rem; font-size: 1.15rem; }
+.vibrante nav a { font-weight: 700; font-size: .95rem; }
+
+.vibrante .capa { background: var(--lilas); color: var(--texto); display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 4vw; min-height: 82vh; padding: 5vh 5vw 14vh; }
+.vibrante .capa::after { display: none; }
+.vibrante .chamada { display: flex; flex-direction: column; align-items: flex-start; gap: 1.4rem; }
+.vibrante h1 { font-size: clamp(2.8rem, 6.4vw, 6rem); max-width: 10ch; }
+.vibrante .botao { border: 2px solid var(--texto); }
+.vibrante .capa .botao { background: var(--texto); color: var(--fundo); }
+.vibrante .capa .botao.claro { background: var(--fundo); color: var(--texto); }
+.botoes, .atalhos { display: flex; flex-wrap: wrap; gap: .8rem; }
+.atalhos { gap: 1.2rem; margin-top: .6rem; }
+.atalhos a { text-align: center; text-decoration: none; font-size: .85rem; font-weight: 700; }
+.atalhos i { display: block; width: 64px; height: 64px; margin: 0 auto .35rem; border-radius: 50%; border: 2px solid var(--texto); background: var(--c) repeating-linear-gradient(110deg, transparent 0 8px, rgb(255 255 255 / .55) 8px 15px); }
+
+.palco { position: relative; width: min(100%, 420px); justify-self: center; }
+.arco { aspect-ratio: 3 / 4; border-radius: 999px 999px 24px 24px; background: var(--lima); border: 8px solid var(--fundo); overflow: hidden; display: grid; place-items: center; text-align: center; font-weight: 700; padding: 0; }
+.arco img { width: 100%; height: 100%; object-fit: cover; }
+.selo { position: absolute; display: grid; place-items: center; width: 92px; height: 92px; border-radius: 50%; border: 3px solid var(--fundo); font: 400 1.05rem "Young Serif", serif; transform: rotate(-10deg); }
+.selo.um { top: 14%; left: -34px; background: var(--coral); }
+.selo.dois { top: 45%; right: -34px; background: var(--uva); color: #fff; transform: rotate(12deg); }
+.selo.tres { bottom: 9%; left: -22px; background: var(--fundo); border-color: var(--texto); }
+
+/* Fita métrica */
+.fita { position: relative; z-index: 2; margin: -34px -3vw; transform: rotate(-3deg); background: var(--fundo) repeating-linear-gradient(90deg, var(--texto) 0 2px, transparent 2px 14px) top / 100% 12px no-repeat; border-block: 2px solid var(--texto); padding: 18px 0 10px; white-space: nowrap; overflow: hidden; font: 400 1.3rem "Young Serif", serif; color: var(--uva); }
+
+.vibrante #colecoes { background: var(--fundo); padding: 5rem 0 2rem; }
+.vibrante .colecao { margin: 0 3vw 2rem; border-radius: 32px; padding: 4rem 4vw; color: var(--texto); }
+.vibrante .colecao:nth-child(1) { background: var(--lima); --cor: #8fb82e !important; }
+.vibrante .colecao:nth-child(2) { background: var(--lilas); --cor: #a45fbe !important; }
+.vibrante .colecao:nth-child(3) { background: #ffd9c7; --cor: #f07a52 !important; }
+.vibrante .peca { background: var(--fundo); border: 2px solid var(--texto); border-radius: 26px; padding: 10px 10px 1rem; text-align: center; }
+.vibrante .peca:nth-child(odd) { transform: rotate(-2deg); }
+.vibrante .peca:nth-child(even) { transform: rotate(2deg); }
+.vibrante .peca:hover { transform: translateY(-8px); }
+.vibrante .peca .amostra, .vibrante .peca img { border-radius: 18px; }
+.vibrante .bloco { background: var(--fundo); }
+.vibrante .passos li { background: var(--lilas); border: 0; border-radius: 24px; padding: 1.4rem; }
+.vibrante .passos li:nth-child(even) { background: var(--lima); }
+.vibrante .passos li::before { color: var(--uva); font-family: "Young Serif", serif; }
+.vibrante .sobre { background: var(--texto); color: var(--fundo); }
+.vibrante .sobre h2 { color: var(--lima); }
+.vibrante .contato { background: var(--lima); }
+.vibrante footer { background: var(--texto); }
+
+@media (max-width: 800px) {
+  .vibrante .capa { grid-template-columns: 1fr; padding-top: 3rem; }
+  .palco { width: 78%; }
+  .selo { width: 74px; height: 74px; font-size: .9rem; }
+  .selo.um, .selo.tres { left: -26px; } .selo.dois { right: -26px; }
+}

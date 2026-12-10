@@ -1,0 +1,11 @@
+.topo.topo { justify-content: space-between; flex-wrap: nowrap; height: 84px; padding: 0 3vw; backdrop-filter: none; background: var(--preto); }
+.topo .marca { font: 400 2.1rem/1 "Italiana", serif; text-transform: none; letter-spacing: 0; padding: 0; }
+.abre { display: inline-flex; align-items: center; gap: .55rem; background: none; color: var(--branco); border: 1.5px dashed var(--branco); border-radius: 99px; padding: .6rem 1.4rem; font: 600 1rem "Inter Tight", sans-serif; cursor: pointer; }
+.abre:hover { border-color: var(--fita); color: var(--fita); }
+.painel { position: fixed; inset: 84px 0 0; z-index: 10; overflow-y: auto; background: var(--preto); padding: 4vh 3vw 6vh; }
+.painel[hidden] { display: none; }
+.painel nav { display: grid; gap: 0; font-size: inherit; }
+.painel nav a { display: block; border-radius: 0; padding: 1.6vh 0; font-size: clamp(2.4rem, 8vw, 6.5rem); font-weight: 800; text-transform: uppercase; letter-spacing: -.045em; line-height: 1.05; border-bottom: 1.5px dashed rgb(255 255 255 / .3); }
+.painel nav a:hover, .painel nav a:focus-visible { color: var(--cereja); background: none; }
+body.menu-aberto { overflow: hidden; }
+@media (max-width: 800px) { .topo.topo { height: 84px; padding: 0 5vw; } }

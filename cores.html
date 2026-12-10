@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escolha o modelo</title>
+<style>
+  body { margin: 0; padding: 2rem 4vw; font-family: system-ui, sans-serif; background: #e9e7e4; color: #1c1c1c; }
+  main { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.5rem; }
+  article { background: #fff; border-radius: 12px; overflow: hidden; }
+  .tela { aspect-ratio: 4 / 5; overflow: hidden; container-type: inline-size; }
+  iframe { width: 1000px; height: 1250px; border: 0; transform-origin: 0 0; transform: scale(calc(100cqw / 1000px)); pointer-events: none; }
+  div.texto { padding: 1rem 1.2rem 1.4rem; }
+  h2 { margin: 0 0 .3rem; font-size: 1.2rem; }
+  a { font-weight: 700; color: inherit; }
+</style>
+</head>
+<body>
+<h1>Qual cor você aprova?</h1>
+<main>
+  <article><div class="tela"><iframe src="fita-azul.html" title="Prévia: Azul e manteiga" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>Azul e manteiga</h2><p>Azul claro, amarelo suave e coral.</p><a href="fita-azul.html">Abrir</a></div></article>
+  <article><div class="tela"><iframe src="fita-cereja.html" title="Prévia: Cereja e rosa" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>Cereja e rosa</h2><p>Rosa, vermelho cereja e fita amarela.</p><a href="fita-cereja.html">Abrir</a></div></article>
+  <article><div class="tela"><iframe src="fita-menta.html" title="Prévia: Menta e chocolate" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>Menta e chocolate</h2><p>Verde menta, marrom e pêssego.</p><a href="fita-menta.html">Abrir</a></div></article>
+  <article><div class="tela"><iframe src="fita-noite.html" title="Prévia: Noite e amarelo" tabindex="-1"></iframe></div>
+    <div class="texto"><h2>Noite e amarelo</h2><p>Fundo escuro com a fita em amarelo vivo.</p><a href="fita-noite.html">Abrir</a></div></article>
+</main>
+</body>
+</html>

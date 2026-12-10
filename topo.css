@@ -1,0 +1,29 @@
+/* Menu: faixa de ponta a ponta com régua na base */
+.topo.topo { top: 0; margin: 0; width: 100%; border-radius: 0; height: 84px; padding: 0 3vw; flex-wrap: nowrap; background: rgb(18 16 18 / .92); color: var(--branco); box-shadow: none; backdrop-filter: blur(14px); }
+.topo.topo::before { inset: auto 0 0 0; height: 9px; border: 0; border-radius: 0; opacity: .35; background: repeating-linear-gradient(90deg, var(--branco) 0 1px, transparent 1px 10px); }
+.topo .progresso { left: 0; right: 0; bottom: 0; height: 3px; border-radius: 0; }
+.topo .progresso i { background: var(--fita); }
+.topo nav { background: rgb(255 255 255 / .07); border: 1px solid rgb(255 255 255 / .12); border-radius: 99px; padding: .3rem; }
+.topo nav a:hover { background: var(--branco); color: var(--preto); }
+.topo .chamar:hover { background: var(--branco); color: var(--preto); }
+
+/* Capa: tudo na primeira tela */
+.capa.capa { display: grid; grid-template-columns: 1.1fr .9fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 4vw; min-height: calc(100vh - 84px); padding: 24px 3vw 54px; }
+.capa .linha { display: contents; }
+.capa h1 { grid-column: 1; grid-row: 2; font-size: clamp(3rem, 7.4vw, 7.4rem); }
+.capa h1 span:nth-child(2) { text-align: left; }
+.capa .info { grid-column: 1; grid-row: 3; align-self: start; padding: 28px 0 0; max-width: 44ch; }
+.capa .moldura { grid-column: 2; grid-row: 1 / -1; display: flex; }
+.capa .foto { flex: 1; height: auto; min-height: 420px; border-radius: 28px; }
+.capa .moldura::after { inset: 14px; border-bottom: 2px dashed rgb(255 255 255 / .7); border-radius: 18px; }
+.capa .etiqueta { top: -12px; right: 28px; }
+.capa .fio, .capa .solto { display: none; }
+.fita { margin-top: -26px; }
+
+@media (max-width: 800px) {
+  .topo.topo { height: auto; flex-wrap: wrap; padding: .8rem 4vw 1rem; }
+  .topo.topo nav { order: 3; width: 100%; justify-content: space-around; }
+  .capa.capa { grid-template-columns: 1fr; grid-template-rows: none; min-height: 0; padding-top: 2.5rem; }
+  .capa h1, .capa .info, .capa .moldura { grid-column: 1; grid-row: auto; }
+  .capa .info { padding-bottom: 2rem; }
+}

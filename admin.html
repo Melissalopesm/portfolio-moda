@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administração do portfólio</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <h1>Meu portfólio</h1>
+  <p id="aviso" role="status"></p>
+
+  <form id="entrar" hidden>
+    <label>E-mail <input type="email" name="email" autocomplete="username" required></label>
+    <label>Senha <input type="password" name="senha" autocomplete="current-password" required></label>
+    <button>Entrar</button>
+  </form>
+
+  <form id="painel" hidden>
+    <div id="campos"></div>
+    <div class="barra">
+      <button>Salvar no site</button>
+      <a href="index.html" target="_blank" rel="noopener">Ver o site</a>
+      <button type="button" id="sair" class="claro">Sair</button>
+    </div>
+  </form>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="conteudo.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
