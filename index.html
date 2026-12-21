@@ -228,7 +228,8 @@ body { overflow-x: clip; }
   .pasta h1 { font-size: 3.6rem; }
   .topo { padding: 12px 4vw; }
   .topo .marca { font-size: 1.25rem; white-space: nowrap; }
-  .topo nav { gap: .5rem; font-size: .66rem; }
+  .topo { flex-wrap: wrap; justify-content: center; row-gap: 4px; }
+  .topo nav { width: 100%; justify-content: space-between; gap: .3rem; font-size: .72rem; }
   .cartas { grid-template-columns: 1fr; gap: 2rem; padding: 0 .4rem; }
   .carta { min-height: 0 !important; transform: rotate(var(--r, -1.5deg)) !important; }
   .carta:nth-child(even) { --r: 1.5deg; margin-left: 1.2rem; }
@@ -366,19 +367,9 @@ body { overflow-x: clip; }
   </section>
 </main>
 
-<script src="config.js"></script>
 <script src="conteudo.js?v=5"></script>
 <script>
 (async () => {
-// Busca o conteúdo salvo pela administração (se estiver ligada) e só então monta o site.
-const { supabaseUrl, supabaseKey } = window.CONFIG;
-if (supabaseUrl) {
-  try {
-    const r = await fetch(supabaseUrl + "/rest/v1/conteudo?id=eq.1&select=dados", { headers: { apikey: supabaseKey }, signal: AbortSignal.timeout(5000) });
-    const linhas = r.ok ? await r.json() : [];
-    if (linhas[0]) Object.assign(window.CONTEUDO, linhas[0].dados);
-  } catch (e) { console.warn("Não foi possível buscar o conteúdo salvo.", e); }
-}
 const C = window.CONTEUDO;
 document.title = C.nome + " · Portfólio de moda";
 document.querySelectorAll("[data-nome]").forEach(e => e.textContent = C.nome);
