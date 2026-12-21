@@ -38,10 +38,10 @@ window.CONTEUDO = {
   ],
 
   processo: [
-    { passo: "Pesquisa", texto: "Referências, moodboard e cartela de cores." },
-    { passo: "Croqui", texto: "Silhuetas, proporções e detalhes." },
-    { passo: "Modelagem", texto: "Moldes, protótipos e provas." },
-    { passo: "Editorial", texto: "Styling, fotos e lançamento." }
+    { passo: "Pesquisa", texto: "Tendências, pesquisa de campo, moodboard e cartela de cores." },
+    { passo: "Desenho técnico", texto: "Croquis e fichas técnicas no Illustrator e no CorelDRAW." },
+    { passo: "Protótipo", texto: "Seleção de tecidos e aviamentos, modelagem, corte e provas de roupa." },
+    { passo: "Styling", texto: "Looks, figurinos e produção editorial, do backstage à imagem final." }
   ],
 
   experiencias: [
