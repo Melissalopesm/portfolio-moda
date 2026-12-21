@@ -176,6 +176,8 @@ body { overflow-x: clip; }
 .sobre p { font: 400 clamp(1.5rem, 2.6vw, 2.3rem)/1 "Bebas Neue", sans-serif; letter-spacing: .01em; max-width: 26ch; }
 .sobre .proximo { margin-top: 2rem; padding-top: 1.2rem; border-top: 2px dashed var(--laranja); max-width: 34rem; }
 .sobre .proximo .mono { color: var(--laranja); }
+#sobre-texto p { font: 400 clamp(1.15rem, 1.7vw, 1.5rem)/1.25 "Bebas Neue", sans-serif; letter-spacing: .03em; max-width: 40ch; color: var(--vinho); }
+#sobre-texto p + p { margin-top: 1rem; }
 .sobre .proximo p { font-size: clamp(1.4rem, 2.2vw, 1.9rem); color: var(--musgo); margin-top: .5rem; }
 .retrato { position: relative; justify-self: center; width: min(100%, 420px); padding: 0 0 40px 40px; }
 .retrato .fab { position: absolute; left: 0; bottom: 0; width: 62%; height: 70%; transform: rotate(-5deg); }
@@ -300,7 +302,7 @@ body { overflow-x: clip; }
   <section class="sobre" id="sobre">
     <div>
       <h2 class="bebas">Sobre</h2>
-      <p id="sobre-texto"></p>
+      <div id="sobre-texto"></div>
       <div class="proximo"><span class="mono">Próximo passo</span><p id="sobre-proximo"></p></div>
     </div>
     <div class="retrato">
@@ -382,7 +384,8 @@ C.processo.forEach((p, i) => {
 });
 // Sobre: o texto vira duas partes (formação e próximo passo)
 const corte = C.sobre.indexOf("Próximo passo");
-document.getElementById("sobre-texto").textContent = (corte > 0 ? C.sobre.slice(0, corte) : C.sobre).trim();
+const blocoSobre = (corte > 0 ? C.sobre.slice(0, corte) : C.sobre).trim();
+(blocoSobre.match(/[^.]+(\([^)]*\))?[^.]*\./g) || [blocoSobre]).forEach(f => document.getElementById("sobre-texto").append(el("p", "", f.trim())));
 const prox = document.getElementById("sobre-proximo");
 if (corte > 0) prox.textContent = C.sobre.slice(corte).replace(/^Próximo passo:\s*/, "").trim(); else prox.parentElement.remove();
 document.getElementById("et-resumo").textContent = C.resumo;
