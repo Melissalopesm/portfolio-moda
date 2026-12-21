@@ -7,7 +7,7 @@
 <meta name="description" content="Portfólio de assistente de estilo e produção de vestuário.">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root { --vinho: #89023e; --vinho-escuro: #6b0231; --musgo: #436436; --claro: #d6f599; --neon: #d2ff28; --laranja: #c84c09; --papel: #fbfff0; }
+:root { --vinho: #89023e; --vinho-escuro: #6b0231; --musgo: #436436; --claro: #cfeeed; --neon: #85ced1; --laranja: #2347d6; --lilas: #bca8d4; --fita-cor: #85ced1; --papel: #f4f7ee; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body { background: var(--vinho); color: var(--papel); font: 400 1.05rem/1.55 "Inter Tight", system-ui, sans-serif; overflow-x: clip; }
@@ -25,13 +25,13 @@ body { overflow-x: clip; }
 .topo::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; opacity: .4; background: repeating-linear-gradient(90deg, var(--papel) 0 1px, transparent 1px 10px); }
 
 /* Fita métrica */
-.fita { position: relative; z-index: 3; margin: -2.2rem -2vw 0; transform: rotate(-1.6deg); background: var(--claro); color: var(--musgo); overflow: hidden; box-shadow: 0 12px 30px rgb(0 0 0 / .35); }
+.fita { position: relative; z-index: 3; margin: -2.2rem -2vw 0; transform: rotate(-1.6deg); background: var(--fita-cor); color: var(--musgo); overflow: hidden; box-shadow: 0 12px 30px rgb(0 0 0 / .35); }
 .trilho { display: flex; width: max-content; animation: correr 40s linear infinite; }
 .cm { width: 80px; height: 72px; flex: none; padding: 26px 0 0 8px; font: 400 2rem/1 "Bebas Neue", sans-serif; border-left: 2px solid var(--musgo); background: repeating-linear-gradient(90deg, var(--musgo) 0 1px, transparent 1px 8px) top / 100% 16px no-repeat; }
 @keyframes correr { to { transform: translateX(-50%); } }
 
 /* Colagem: fita adesiva e polaroid */
-.durex { position: absolute; width: 96px; height: 30px; background: rgb(214 245 153 / .78); box-shadow: 0 1px 3px rgb(0 0 0 / .25); }
+.durex { position: absolute; width: 96px; height: 30px; background: rgb(133 206 209 / .8); box-shadow: 0 1px 3px rgb(0 0 0 / .25); }
 .polaroid { position: relative; background: var(--papel); padding: 12px 12px 44px; box-shadow: 0 14px 30px rgb(0 0 0 / .4); color: var(--vinho); }
 .polaroid .foto { aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; background: var(--cor, var(--musgo)) repeating-linear-gradient(100deg, rgb(0 0 0 / .3) 0, rgb(255 255 255 / .14) 11%, rgb(0 0 0 / .08) 17%, rgb(0 0 0 / .3) 23%); }
 .polaroid .foto img { width: 100%; height: 100%; object-fit: cover; }
@@ -232,6 +232,22 @@ body { overflow-x: clip; }
   .contato h2 { font-size: 3.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .trilho { animation: none; } html { scroll-behavior: auto; } }
+
+/* Estampas 2027 (rascunho D): padrões feitos em SVG, nas cores da paleta */
+.est-listras { background: #f4f7ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='16' height='7' fill='%2389023e'/%3E%3C/svg%3E") !important; background-size: 16px 16px !important; }
+.est-vichy { background: #f4f7ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='10' height='20' fill='%23436436' opacity='.6'/%3E%3Crect width='20' height='10' fill='%23436436' opacity='.6'/%3E%3C/svg%3E") !important; background-size: 20px 20px !important; }
+.est-poa { background: #85ced1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='4.5' fill='%23f4f7ee'/%3E%3C/svg%3E") !important; background-size: 22px 22px !important; }
+.est-pe { background: #f4f7ee url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Cpath d='M0 0h10v10H0zM10 10h10v10H10zM10 0l10 10H10zM0 10l10 10H0z' fill='%2389023e'/%3E%3C/svg%3E") !important; background-size: 20px 20px !important; }
+.est-floral { background: #2347d6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg fill='%23bca8d4'%3E%3Ccircle cx='17' cy='9' r='5'/%3E%3Ccircle cx='17' cy='25' r='5'/%3E%3Ccircle cx='9' cy='17' r='5'/%3E%3Ccircle cx='25' cy='17' r='5'/%3E%3C/g%3E%3Ccircle cx='17' cy='17' r='3.5' fill='%23f4f7ee'/%3E%3C/svg%3E") !important; background-size: 34px 34px !important; }
+.est-sarja { background: #436436 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Cpath d='M0 8L8 0H4L0 4zM8 8V4L4 8z' fill='%2385ced1' opacity='.55'/%3E%3C/svg%3E") !important; background-size: 8px 8px !important; }
+.cartela { padding: 8vh 3vw 0; }
+.cartela .mono { color: var(--neon); margin-bottom: 1.2rem; }
+.cartela-grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2rem; }
+.cartela figure .fab { aspect-ratio: 4 / 5; }
+.cartela figure:nth-child(odd) .fab { transform: rotate(-1.6deg); }
+.cartela figure:nth-child(even) .fab { transform: rotate(1.3deg); }
+.cartela figcaption { margin-top: .6rem; font: 400 1.2rem/1 "Bebas Neue", sans-serif; letter-spacing: .06em; color: var(--claro); }
+@media (max-width: 860px) { .cartela-grade { grid-template-columns: repeat(3, 1fr); } }
 </style>
 </head>
 <body>
@@ -249,9 +265,9 @@ body { overflow-x: clip; }
         <div class="papeis mono"><b>Assistente de estilo</b>Produção de vestuário</div>
       </div>
       <span class="pg" style="right:1.6rem; bottom:1rem; color:var(--laranja)">[01]</span>
-      <div class="fab r1" style="--c:var(--musgo)"><span class="durex"></span></div>
-      <div class="fab r2" style="--c:var(--laranja)"></div>
-      <div class="fab r3" style="--c:var(--neon)"></div>
+      <div class="fab r1 est-sarja"><span class="durex"></span></div>
+      <div class="fab r2 est-floral"></div>
+      <div class="fab r3 est-poa"></div>
     </div>
   </section>
 
@@ -268,11 +284,23 @@ body { overflow-x: clip; }
         <a class="aba c5" href="#contato"><small>05</small>Contato<span class="ir">→</span></a>
       </div>
       <div class="destaque" aria-hidden="true">
-        <div class="fab d1" style="--c:var(--musgo)"></div>
-        <div class="fab d2" style="--c:var(--laranja)"></div>
+        <div class="fab d1 est-vichy"></div>
+        <div class="fab d2 est-pe"></div>
         <span class="durex"></span>
         <div class="etq"><b>Roupa que ocupa espaço</b><p id="et-resumo"></p></div>
       </div>
+    </div>
+  </section>
+
+  <section class="cartela" aria-label="Cartela de estampas">
+    <div class="mono">Cartela de estampas · 2027</div>
+    <div class="cartela-grade">
+      <figure><div class="fab est-listras"></div><figcaption>Listras</figcaption></figure>
+      <figure><div class="fab est-vichy"></div><figcaption>Vichy</figcaption></figure>
+      <figure><div class="fab est-poa"></div><figcaption>Poá</figcaption></figure>
+      <figure><div class="fab est-pe"></div><figcaption>Pé de galinha</figcaption></figure>
+      <figure><div class="fab est-floral"></div><figcaption>Floral</figcaption></figure>
+      <figure><div class="fab est-sarja"></div><figcaption>Sarja</figcaption></figure>
     </div>
   </section>
 
@@ -306,7 +334,7 @@ body { overflow-x: clip; }
       <div class="proximo"><span class="mono">Próximo passo</span><p id="sobre-proximo"></p></div>
     </div>
     <div class="retrato">
-      <div class="fab" style="--c:var(--musgo)"></div>
+      <div class="fab est-sarja"></div>
       <figure class="polaroid"><span class="durex"></span><div class="foto" style="--cor:var(--vinho)"><span class="mono">sua foto</span></div><figcaption data-nome>Melissa Lopes</figcaption></figure>
     </div>
   </section>
@@ -347,7 +375,7 @@ const el = (t, c, x) => { const e = document.createElement(t); if (c) e.classNam
 
 for (let v = 0; v < 2; v++) for (let n = 1; n <= 40; n++) document.getElementById("trilho").append(el("div", "cm", n));
 
-const cores = ["#436436", "#c84c09", "#6b0231"];
+const prints = ["floral", "vichy", "listras", "poa", "pe", "sarja"];
 const cap = document.getElementById("colecoes");
 C.colecoes.forEach((c, i) => {
   const s = el("section", "colecao");
@@ -356,7 +384,7 @@ C.colecoes.forEach((c, i) => {
   const f = el("div", "amostras"); f.append(el("span", "durex"));
   c.pecas.forEach((p, j) => {
     const item = el("figure", "amostra"), box = el("div", "fab");
-    box.style.setProperty("--c", cores[(i + j) % cores.length]);
+    box.classList.add("est-" + prints[(i * 2 + j) % prints.length]);
     if (p.imagem) { const im = el("img"); im.src = p.imagem; im.alt = p.nome; box.append(im); }
     const leg = el("figcaption"); leg.append(el("b", "", p.nome), el("span", "", p.composicao || ""));
     item.append(box, leg); f.append(item);
