@@ -70,24 +70,23 @@ Depois de ligar o Supabase, use `admin.html`. O conteúdo salvo ali passa a vale
 
 | Arquivo | Função |
 |---|---|
-| `index.html` | Site atual (cópia de `moderno.html`) |
-| `conteudo.js` | Textos, coleções e contatos |
-| `app.js` | Monta coleções, peças e contatos |
-| `moderno.css`, `moderno.js` | Visual, capa e fita métrica |
-| `costura.css`, `costura.js` | Elementos de costura |
-| `topo.css`, `menu.css`, `menu.js` | Topo e menu |
-| `carregar.js`, `config.js` | Busca o conteúdo salvo no Supabase |
-| `admin.html`, `admin.css`, `admin.js` | Administração com login |
+| `index.html` | Site completo (visual, fita métrica, estampas e montagem das seções) |
+| `conteudo.js` | Todos os textos, projetos, experiência e contatos |
+| `config.js` | Endereço e chave pública do Supabase (opcional) |
+| `curriculo.html` | Currículo para imprimir; o PDF é gerado a partir dele |
+| `curriculo-melissa-lopes.pdf` | Botão "Baixar currículo" do site |
+| `favicon.svg`, `og.png` | Ícone da aba e imagem de prévia do link |
+| `admin.html`, `admin.css`, `admin.js` | Administração com login (ainda não ligada) |
 | `supabase/001_admin.sql` | Tabelas e regras de acesso |
 | `fotos/` | Fotos usadas via `conteudo.js` |
 
-Os demais (`modelo-*`, `fita-*`, `opcao-*`, `menus*`, `modelos.html`, `estilos*`, `cores*`, `opcoes*`, `final*`, `temas.css`) são rascunhos de design. O site atual não depende deles, mas `styles.css` é usado pelos rascunhos.
+O site é publicado no Cloudflare Pages (`melissalopes.pages.dev`) a cada envio para a branch `main`. Os rascunhos e o visual antigo foram removidos; estão no histórico do git.
 
 ## Próximos passos
 
 - [ ] Ligar o Supabase e testar a administração
 - [ ] Enviar a foto da capa e os trabalhos, com nome, ano e materiais
 - [ ] Trocar as coleções de exemplo
-- [ ] Publicar o site (o e-mail e o telefone ficarão visíveis para qualquer visitante)
+- [x] Publicar o site (o e-mail e o telefone ficam visíveis para qualquer visitante)
 
 Publique apenas fotos suas ou que você tenha permissão para usar.

@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Melissa Lopes · Portfólio de moda</title>
 <meta name="description" content="Portfólio de assistente de estilo e produção de vestuário.">
+<meta name="theme-color" content="#89023e">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Melissa Lopes · Portfólio de moda">
+<meta property="og:description" content="Assistente de estilo e produção de vestuário. Projetos, experiência e contato.">
+<meta property="og:url" content="https://melissalopes.pages.dev/">
+<meta property="og:image" content="https://melissalopes.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root { --vinho: #89023e; --vinho-escuro: #6b0231; --musgo: #436436; --claro: #cfeeed; --neon: #85ced1; --laranja: #2347d6; --lilas: #bca8d4; --fita-cor: #85ced1; --papel: #f4f7ee; }
@@ -190,6 +198,8 @@ body { overflow-x: clip; }
 .contato h2 { font-size: clamp(3rem, 8vw, 7rem); color: var(--neon); }
 .links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
 .botao { display: inline-block; background: var(--musgo); color: var(--claro); padding: 1rem 2rem; border-radius: 99px; font-weight: 600; transition: background .2s, color .2s; }
+.disp { margin-top: 1.4rem; color: var(--claro); font-size: .95rem; }
+.disp:empty { display: none; }
 .botao:hover { background: var(--neon); color: var(--musgo); }
 .barras { margin-top: 5rem; display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
 .barras .cod { width: min(360px, 70vw); height: 64px; background: repeating-linear-gradient(90deg, var(--papel) 0 2px, transparent 2px 5px, var(--papel) 5px 6px, transparent 6px 11px, var(--papel) 11px 15px, transparent 15px 18px); }
@@ -342,6 +352,7 @@ body { overflow-x: clip; }
   <section class="contato" id="contato">
     <h2>Vamos criar?</h2>
     <div class="links" id="links"></div>
+    <p class="disp" id="disp"></p>
     <div class="etiquetas">
       <div class="etq"><b data-nome>Melissa Lopes</b><p>100% autoral · feito à mão</p><div class="cuidados" aria-hidden="true"><svg><use href="#tub"/></svg><svg><use href="#tri"/></svg><svg><use href="#fe"/></svg><svg><use href="#sq"/></svg></div></div>
       <div class="etq"><b>Contato</b><p id="et-email"></p><p>WhatsApp disponível</p></div>
@@ -422,6 +433,9 @@ const L = document.getElementById("links");
 document.getElementById("et-email").textContent = C.contato.email || "";
 if (C.contato.email) { const a = el("a", "botao", "E-mail"); a.href = "mailto:" + C.contato.email; L.append(a); }
 if (C.contato.whatsapp) { const a = el("a", "botao", "WhatsApp"); a.href = "https://wa.me/" + C.contato.whatsapp; L.append(a); }
+document.getElementById("disp").textContent = C.contato.disponibilidade || "";
+if (C.contato.cv) { const a = el("a", "botao", "Baixar currículo"); a.href = C.contato.cv; a.setAttribute("download", ""); L.append(a); }
+if (C.contato.linkedin) { const a = el("a", "botao", "LinkedIn"); a.href = "https://www.linkedin.com/in/" + C.contato.linkedin; L.append(a); }
 if (C.contato.instagram) { const a = el("a", "botao", "Instagram"); a.href = "https://instagram.com/" + C.contato.instagram; L.append(a); }
 })();
 </script>

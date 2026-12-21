@@ -76,7 +76,10 @@ window.CONTEUDO = {
   // Deixe vazio o que não quiser mostrar.
   contato: {
     email: "melissalopesm@outlook.com",
-    instagram: "",   // só o usuário, sem @
+    instagram: "melissalopesm",   // só o usuário, sem @
+    linkedin: "melissalopesm",    // o final do endereço linkedin.com/in/...
+    cv: "curriculo-melissa-lopes.pdf",   // deixe vazio para esconder o botão
+    disponibilidade: "Disponível para trabalhar no Rio de Janeiro (RJ) e em São Paulo (SP)",
     whatsapp: "5511976229142"     // com DDI e DDD, só números: 5511999999999
   }
 };
