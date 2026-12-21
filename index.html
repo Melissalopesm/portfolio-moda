@@ -42,7 +42,7 @@ body { overflow-x: clip; }
 .papel-atras { position: absolute; border-radius: 6px; box-shadow: 0 10px 24px rgb(0 0 0 / .35); }
 .pasta { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; background: var(--claro); color: var(--vinho); border-radius: 0 22px 10px 10px; padding: 4.6rem 3rem 7rem; box-shadow: 0 24px 50px rgb(0 0 0 / .45); transform: rotate(-1deg); }
 .pasta::before { content: "DESIGN DE MODA"; position: absolute; top: -34px; left: 0; background: var(--claro); color: var(--vinho); font: 400 1.3rem/1 "Bebas Neue", sans-serif; letter-spacing: .1em; padding: 7px 26px 10px; border-radius: 16px 16px 0 0; }
-.pasta h1 { font-size: clamp(5.5rem, 17.5vw, 17rem); line-height: .8; padding-top: .12em; color: var(--vinho); letter-spacing: -.005em; }
+.pasta h1 { font-size: clamp(4rem, 11vw, 10.5rem); line-height: .8; padding-top: .12em; color: var(--vinho); letter-spacing: -.005em; }
 .pasta .sub { display: flex; justify-content: flex-start; margin-top: 1.4rem; }
 .pasta .papeis { text-align: left; color: var(--musgo); }
 .pasta .papeis b { display: block; color: var(--laranja); }
@@ -54,7 +54,7 @@ body { overflow-x: clip; }
 
 /* 02 Índice: abas de pasta */
 .indice { padding: 9vh 3vw 4vh; }
-.indice h2 { font-size: clamp(3rem, 8vw, 7rem); margin-bottom: 2.5rem; }
+.indice h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); margin-bottom: 2.5rem; }
 .indice-grade { display: grid; grid-template-columns: 1.55fr 1fr; gap: 4vw; align-items: center; }
 .abas { display: grid; gap: 0; }
 .destaque { position: relative; height: 340px; }
@@ -64,7 +64,7 @@ body { overflow-x: clip; }
 .destaque .durex { left: 14%; top: 2px; transform: rotate(-4deg); z-index: 3; }
 .destaque .etq { position: absolute; left: 8%; right: 6%; bottom: 0; z-index: 3; }
 .destaque .etq b { font-size: 1.7rem; }
-.aba { position: relative; display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem 2rem 1.3rem; border-radius: 28px 28px 0 0; margin-top: -14px; font: 400 clamp(2rem, 5vw, 3.6rem)/1 "Bebas Neue", sans-serif; letter-spacing: .02em; box-shadow: 0 -6px 14px rgb(0 0 0 / .18); transition: transform .25s; }
+.aba { position: relative; display: flex; align-items: center; gap: 1.5rem; padding: 1.5rem 2rem 1.3rem; border-radius: 28px 28px 0 0; margin-top: -14px; font: 400 clamp(1.6rem, 3.4vw, 2.4rem)/1 "Bebas Neue", sans-serif; letter-spacing: .02em; box-shadow: 0 -6px 14px rgb(0 0 0 / .18); transition: transform .25s; }
 .aba:first-child { margin-top: 0; }
 .aba:hover { transform: translateY(-8px); }
 .aba small { font: 600 .8rem/1 "Inter Tight", sans-serif; letter-spacing: .2em; opacity: .85; }
@@ -80,7 +80,7 @@ body { overflow-x: clip; }
 .colecao:nth-of-type(even) { background: var(--claro); }
 .colecao .texto { position: relative; align-self: center; padding-right: 1.5rem; }
 .colecao .ano { font-size: .9rem; font-weight: 600; letter-spacing: .22em; color: var(--laranja); }
-.colecao h2 { font-size: clamp(3.6rem, 8vw, 7.5rem); margin: .4rem 0 1rem; }
+.colecao h2 { font-size: clamp(2.8rem, 5.5vw, 5rem); margin: .4rem 0 1rem; }
 .colecao p { color: var(--musgo); max-width: 34ch; }
 .colecao .mat { display: inline-block; margin-top: 1.2rem; border: 1.5px dashed var(--laranja); color: var(--laranja); padding: .4rem .9rem; border-radius: 4px; font-size: .88rem; font-weight: 600; }
 .colecao .amostras { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem 1.4rem; padding-top: 1rem; align-items: start; }
@@ -115,7 +115,7 @@ body { overflow-x: clip; }
 
 /* Experiência e formação */
 .experiencia { padding: 12vh 3vw 0; }
-.experiencia h2 { font-size: clamp(3rem, 8vw, 7rem); margin-bottom: 2.5rem; }
+.experiencia h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); margin-bottom: 2.5rem; }
 .exps { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.6rem; }
 .exp { position: relative; background: var(--papel); color: var(--vinho); padding: 1.4rem 1.5rem 1.3rem; box-shadow: 0 10px 22px rgb(0 0 0 / .3); transform: rotate(var(--r, 0deg)); }
 .exp:nth-child(3n+1) { --r: -.7deg; } .exp:nth-child(3n+2) { --r: .6deg; } .exp:nth-child(3n) { --r: -.3deg; }
@@ -155,7 +155,7 @@ body { overflow-x: clip; }
 
 /* 04 Processo: papéis soltos */
 .processo { padding: 12vh 3vw 0; }
-.processo h2 { font-size: clamp(3rem, 8vw, 7rem); margin-bottom: 2.5rem; }
+.processo h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); margin-bottom: 2.5rem; }
 .cartas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem 1.4rem; align-items: start; }
 .carta { position: relative; padding: 2.6rem 1.4rem 1.6rem; border-radius: 4px; box-shadow: 0 14px 28px rgb(0 0 0 / .35); }
 .carta:nth-child(1) { background: var(--claro); color: var(--vinho); min-height: 250px; transform: rotate(-2.5deg); }
@@ -173,10 +173,10 @@ body { overflow-x: clip; }
 .sobre { position: relative; margin: 14vh 0 0; padding: 7rem 3vw 7rem; background: var(--claro); color: var(--vinho); display: grid; grid-template-columns: 1.5fr 1fr; gap: 4vw; align-items: center;
   clip-path: polygon(0 18px, 3% 0, 7% 16px, 11% 2px, 16% 18px, 21% 4px, 26% 16px, 31% 0, 37% 14px, 43% 2px, 49% 18px, 55% 0, 61% 16px, 67% 3px, 73% 18px, 79% 0, 85% 15px, 91% 2px, 96% 16px, 100% 4px, 100% 100%, 0 100%); }
 .sobre h2 { font-size: 1.4rem; letter-spacing: .22em; margin-bottom: 1.5rem; color: var(--laranja); }
-.sobre p { font: 400 clamp(2rem, 3.8vw, 3.5rem)/1 "Bebas Neue", sans-serif; letter-spacing: .01em; max-width: 26ch; }
+.sobre p { font: 400 clamp(1.5rem, 2.6vw, 2.3rem)/1 "Bebas Neue", sans-serif; letter-spacing: .01em; max-width: 26ch; }
 .sobre .proximo { margin-top: 2rem; padding-top: 1.2rem; border-top: 2px dashed var(--laranja); max-width: 34rem; }
 .sobre .proximo .mono { color: var(--laranja); }
-.sobre .proximo p { font-size: clamp(1.7rem, 3vw, 2.6rem); color: var(--musgo); margin-top: .5rem; }
+.sobre .proximo p { font-size: clamp(1.4rem, 2.2vw, 1.9rem); color: var(--musgo); margin-top: .5rem; }
 .retrato { position: relative; justify-self: center; width: min(100%, 420px); padding: 0 0 40px 40px; }
 .retrato .fab { position: absolute; left: 0; bottom: 0; width: 62%; height: 70%; transform: rotate(-5deg); }
 .retrato .polaroid { position: relative; transform: rotate(3deg); }
@@ -185,7 +185,7 @@ body { overflow-x: clip; }
 
 /* 06 Contato: etiqueta com código de barras */
 .contato { padding: 12vh 3vw 8vh; text-align: left; }
-.contato h2 { font-size: clamp(4rem, 14vw, 13rem); color: var(--neon); }
+.contato h2 { font-size: clamp(3rem, 8vw, 7rem); color: var(--neon); }
 .links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
 .botao { display: inline-block; background: var(--musgo); color: var(--claro); padding: 1rem 2rem; border-radius: 99px; font-weight: 600; transition: background .2s, color .2s; }
 .botao:hover { background: var(--neon); color: var(--musgo); }
@@ -213,7 +213,7 @@ body { overflow-x: clip; }
 }
 @media (max-width: 520px) {
   .pasta { padding-top: 6.2rem; }
-  .pasta h1 { font-size: 4.8rem; }
+  .pasta h1 { font-size: 3.6rem; }
   .topo { padding: 12px 4vw; }
   .topo .marca { font-size: 1.25rem; white-space: nowrap; }
   .topo nav { gap: .5rem; font-size: .66rem; }
@@ -222,12 +222,12 @@ body { overflow-x: clip; }
   .carta:nth-child(even) { --r: 1.5deg; margin-left: 1.2rem; }
   .carta:nth-child(odd) { margin-right: 1.2rem; }
   .carta h3 { font-size: 2.3rem; }
-  .indice h2, .processo h2 { font-size: 3.2rem; }
+  .indice h2, .processo h2, .experiencia h2 { font-size: 2.4rem; }
   .sobre { padding: 5.5rem 5vw 4.5rem; }
   .retrato { width: min(100%, 320px); }
   .etiquetas { margin-top: 3rem; }
   .rodape-cod { justify-content: space-between; align-items: center; }
-  .contato h2 { font-size: 5rem; }
+  .contato h2 { font-size: 3.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .trilho { animation: none; } html { scroll-behavior: auto; } }
 </style>
@@ -326,7 +326,7 @@ body { overflow-x: clip; }
 </main>
 
 <script src="config.js"></script>
-<script src="conteudo.js?v=4"></script>
+<script src="conteudo.js?v=5"></script>
 <script>
 (async () => {
 // Busca o conteúdo salvo pela administração (se estiver ligada) e só então monta o site.

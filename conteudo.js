@@ -47,7 +47,7 @@ window.CONTEUDO = {
   experiencias: [
     { cargo: "Assistente de Estilo", empresa: "Metas Trading · Emili Modas", periodo: "Out/2026 – atual",
       itens: ["Fichas de produto e cadastro de informações no sistema interno", "Compra e controle de aviamentos; contato com fornecedores", "Acompanhamento de provas de roupa e dos modelos até a aprovação"] },
-    { cargo: "Auxiliar de Expedição", empresa: "Metas Trading · Emili Modas", periodo: "Fev/2026 – atual",
+    { cargo: "Auxiliar de Expedição", empresa: "Metas Trading · Emili Modas", periodo: "Fev/2026 – Out/2026",
       itens: ["Fluxo de envio e recebimento com as oficinas parceiras", "Colantes com QR Code para rastreabilidade das peças", "Inspeção de peças com defeito e ordens de saída para conserto"] },
     { cargo: "Auxiliar de Aviamentos e Estilo", empresa: "Metas Trading · Emili Modas", periodo: "Set/2025 – Fev/2026",
       itens: ["Modelagem e corte de tecidos; seleção de tecidos e aviamentos", "Fichas técnicas no CorelDRAW e etiquetas de composição", "Pesquisa de campo de tendências, tecidos e aviamentos"] },
