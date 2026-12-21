@@ -9,3 +9,20 @@
 .painel nav a:hover, .painel nav a:focus-visible { color: var(--cereja); background: none; }
 body.menu-aberto { overflow: hidden; }
 @media (max-width: 800px) { .topo.topo { height: 84px; padding: 0 5vw; } }
+
+/* Paleta Melissa: ajustes de contraste (vinho e musgo) */
+.botao { background: var(--musgo); color: var(--rosa); }
+.botao:hover { background: var(--cereja); color: var(--musgo); }
+.foto { background: linear-gradient(135deg, var(--musgo), #2b4421); }
+.chamar { background: var(--cereja); color: var(--musgo); }
+.etiqueta::before, .peca span::before { background: var(--laranja); }
+.etiqueta .ic, .sobre .cabide { color: var(--laranja); }
+.sobre::after { border-color: var(--musgo); }
+.sobre { color: var(--preto); }
+.contato { background: var(--musgo); color: var(--rosa); }
+.contato .botao { background: var(--cereja); color: var(--musgo); }
+.contato .botao:hover { background: var(--rosa); }
+
+/* Fita métrica: numeração maior, marcas em verde-musgo */
+.fita { color: var(--musgo); }
+.cm { height: 72px; padding-top: 30px; font-size: 1.6rem; border-left: 2px solid var(--musgo); background: repeating-linear-gradient(90deg, var(--musgo) 0 1px, transparent 1px 8px) top / 100% 16px no-repeat; }

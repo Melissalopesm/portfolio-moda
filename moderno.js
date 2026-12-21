@@ -17,5 +17,5 @@ for (let volta = 0; volta < 2; volta++) {
 }
 
 // As amostras provisórias alternam entre os tons da marca.
-const tons = ["#e0213f", "#c9577a", "#8c1c33"];
+const tons = ["#436436", "#c84c09", "#6b8f2e"];
 document.querySelectorAll(".colecao").forEach((s, i) => s.style.setProperty("--cor", tons[i % tons.length]));

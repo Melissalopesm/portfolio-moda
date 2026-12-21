@@ -1,4 +1,6 @@
-:root { --preto: #121012; --branco: #f5f2f0; --cereja: #e0213f; --rosa: #ffd5de; --fita: #ffd23f; }
+/* Paleta "Melissa": vinho (fundo), musgo, limão claro, limão neon, laranja.
+   Nomes antigos mantidos: preto = vinho, cereja = neon, rosa e fita = limão claro. */
+:root { --preto: #89023e; --branco: #fbfff0; --cereja: #d2ff28; --rosa: #d6f599; --fita: #d6f599; --musgo: #436436; --laranja: #c84c09; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 body { background: var(--preto); color: var(--branco); font: 400 1.05rem/1.55 "Inter Tight", system-ui, sans-serif; overflow-x: clip; }
