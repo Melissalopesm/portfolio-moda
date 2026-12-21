@@ -346,7 +346,7 @@ body { overflow-x: clip; }
     </div>
     <div class="retrato">
       <div class="fab est-sarja"></div>
-      <figure class="polaroid"><span class="durex"></span><div class="foto" style="--cor:var(--vinho)"><span class="mono">sua foto</span></div><figcaption data-nome>Melissa Lopes</figcaption></figure>
+      <figure class="polaroid"><span class="durex"></span><div class="foto" style="--cor:var(--vinho)" id="fotoSobre"><span class="mono">sua foto</span></div><figcaption data-nome>Melissa Lopes</figcaption></figure>
     </div>
   </section>
 
@@ -367,10 +367,11 @@ body { overflow-x: clip; }
   </section>
 </main>
 
-<script src="conteudo.js?v=6"></script>
+<script src="conteudo.js?v=7"></script>
 <script>
 (async () => {
 const C = window.CONTEUDO;
+if (C.fotoSobre) { const f = document.getElementById("fotoSobre"); f.textContent = ""; const im = document.createElement("img"); im.src = C.fotoSobre; im.alt = "Melissa Lopes"; im.style.objectPosition = "center 20%"; f.append(im); }
 document.title = C.nome + " · Portfólio de moda";
 document.querySelectorAll("[data-nome]").forEach(e => e.textContent = C.nome);
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
