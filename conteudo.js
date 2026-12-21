@@ -67,7 +67,7 @@ window.CONTEUDO = {
     { curso: "Costureiro de Máquina Reta e Overloque", escola: "SENAI", periodo: "2013", nivel: "Curso" }
   ],
 
-  complementar: "Adobe Illustrator para Design de Moda (Domestika) · Artbook de Moda (Domestika) · Design de Estampária, Mila Petry (Domestika) · Excel do básico ao avançado (Udemy) · Inglês intermediário, EF SET 52/100 (B2)",
+  complementar: "Adobe Illustrator para Design de Moda (Domestika) · Artbook de Moda (Domestika) · Design de Estampária, Mila Petry (Domestika) · Excel do básico ao avançado (Udemy) · Inglês intermediário, EF SET 52/100 (B2) · Drawing Club, Renata Estefan (em andamento) · Moda Digital Pro 3.0, Estilista na Real (em andamento)",
 
   habilidades: ["Inglês", "Espanhol intermediário", "Corel Draw", "Illustrator", "Photoshop", "Canva", "Excel", "Pacote Office", "Lark", "Affinity", "Inkscape"],
 
