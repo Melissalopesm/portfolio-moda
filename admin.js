@@ -184,12 +184,13 @@ function desenhar() {
         // Guarda o endereço da página para ele não mudar se o nome mudar.
         if (p.titulo) p.slug ||= PROJETOS.slug(p.titulo);
         const fotos = (rotulo, chave, maximo) => campoFotos(rotulo, p, chave, maximo, p.legendas);
-        return [campo("Nome do projeto", p, "titulo"), campoFoto("Capa", p, "capa"), campo("Frase de abertura", p, "frase", true),
+        return [campo("Nome do projeto", p, "titulo"), campoFoto("Capa", p, "capa"), campo("Frase de abertura", p, "frase", true), campo("Frase de destaque do conceito", p, "destaque", true),
           campo("Briefing", p, "briefing", true), campo("Público", p, "publico", true),
           fotos("Moodboard / pesquisa", "moodboard"), campo("Cores (ex.: Cru #F3EDDD)", p, "cores"),
           campo("Sobre os tecidos", p, "tecidosTexto", true), fotos("Fotos dos tecidos", "tecidos"),
-          fotos("Croquis", "croquis"), fotos("Peça final / looks", "final"),
-          fotos("Desenho técnico (frente e costas)", "desenho", 2400), fotos("Ficha técnica (imagem legível)", "ficha", 2400),
+          campo("Nome da estampa", p, "estampaNome"), fotos("Estampa (imagens)", "estampa", 2400),
+          fotos("Croquis", "croquis"), fotos("Peça final / looks", "final"), fotos("Mapa de coleção", "mapa"),
+          fotos("Desenho técnico (frente e costas)", "desenho", 2400), campo("Texto ao lado da ficha", p, "fichaTexto", true), fotos("Ficha técnica (imagem legível)", "ficha", 2400),
           fotos("Mapa de aviamentos", "aviamentos"),
           campo("Ajustes feitos nas provas", p, "ajustes", true), fotos("Protótipo e provas", "provas")];
       },

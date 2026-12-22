@@ -34,78 +34,97 @@ function montarPagina(C, chave) {
   }
   document.title = p.titulo + " · " + C.nome;
   document.querySelector('meta[name="description"]').content = PROJETOS.frase(p);
+  document.body.dataset.tema = PROJETOS.chave(p);
 
-  // Capa
-  const w = el("div", "w"), pasta = el("div", "pasta"), capa = el("div", "capa"), texto = el("div");
-  texto.append(el("h1", "", p.titulo), el("p", "", PROJETOS.frase(p)));
-  capa.append(texto);
-  if (p.capa) { const im = el("img"); im.src = p.capa; im.alt = "Capa de " + p.titulo; capa.classList.add("com-foto"); capa.append(im); }
-  pasta.append(el("span", "aba", "Projeto autoral"), capa); w.append(pasta);
+  // Abertura: toldo ou gavetas de botões, título e assinatura.
+  const arte = el("div", "arte"); arte.setAttribute("aria-hidden", "true");
+  const abre = el("div", "w abre"), texto = el("div"), assina = el("div", "assina");
+  assina.append(el("p", "", PROJETOS.frase(p)), el("p", "", C.nome + "\nProjeto autoral"));
+  texto.append(el("h1", "", p.titulo), assina); abre.append(texto);
+  if (p.capa) { const im = el("img"); im.src = p.capa; im.alt = "Capa de " + p.titulo; abre.classList.add("com-foto"); abre.append(im); }
+  // Fita métrica numerada.
   const fita = el("div", "fita"); fita.setAttribute("aria-hidden", "true");
-  main.append(w, fita);
+  for (let v = 0; v < 2; v++) for (let n = 1; n <= 40; n++) fita.append(el("span", "", String(n)));
+  main.append(arte, abre, fita);
 
-  // Cada folha alterna a cor, como na referência.
-  let n = 0;
-  const folha = (nome, ...filhos) => {
-    const s = el("section", "w"), f = el("div", "folha" + (n++ % 2 ? "" : " m"));
-    if (nome) f.append(el("h2", "", nome));
-    f.append(...filhos); s.append(f); main.append(s);
+  const banda = (classe, nome, ...filhos) => {
+    const s = el("section", "banda" + (classe ? " " + classe : "")), w = el("div", "w");
+    if (nome) w.append(el("h2", "", nome));
+    w.append(...filhos); s.append(w); main.append(s);
   };
-  const grade = (lista, colunas, formato) => {
-    const g = el("div", "g g" + colunas);
+  // Legenda no formato "Título | linha | linha".
+  const grade = (lista, classe, formato, numerar) => {
+    const g = el("div", "g " + classe);
     lista.forEach((url, i) => {
-      // Legenda no formato "Título | descrição".
       const [nome, ...resto] = String((p.legendas || {})[url] || "").split("|").map(x => x.trim());
       const fig = el("figure"), a = el("a", "foto " + formato), im = el("img");
       a.href = url; a.target = "_blank"; a.rel = "noopener"; a.title = "Abrir em tamanho real";
-      im.src = url; im.alt = (nome || p.titulo + " " + (i + 1)); im.loading = "lazy";
+      im.src = url; im.alt = nome || p.titulo + " " + (i + 1); im.loading = "lazy";
       a.append(im); fig.append(a);
-      if (nome || resto.length) { const c = el("figcaption"); if (nome) c.append(el("b", "", nome)); c.append(resto.join(" | ")); fig.append(c); }
+      if (nome) {
+        const c = el("figcaption");
+        c.append(el("b", "", (numerar ? i + 1 + ". " : "") + nome), ...resto.map(t => el("span", "", t)));
+        fig.append(c);
+      }
       g.append(fig);
     });
     return g;
   };
-  const colunas = l => l.length === 4 ? 4 : 3;
+  const tem = l => l && l.length > 0;
   // Seção de fotos: sem foto, não aparece.
-  const fotos = (nome, lista, formato, cols, texto) => {
-    if (!lista || !lista.length) return;
-    folha(nome, ...(texto ? [el("p", "", texto)] : []), grade(lista, cols || colunas(lista), formato));
+  const fotos = (nome, lista, classe, formato, fundo, numerar) => {
+    if (tem(lista)) banda(fundo, nome, grade(lista, classe, formato, numerar));
   };
 
-  if (p.briefing || p.publico) {
-    const duo = el("div", "duo");
+  if (p.destaque || p.briefing || p.publico) {
+    const duo = el("div", "duo"), col = el("div");
+    if (p.destaque) duo.append(el("h2", "", p.destaque));
     [["Conceito", p.briefing], ["Para quem", p.publico]].forEach(([nome, t]) => {
       if (!t) return;
-      const d = el("div"); d.append(el("h3", "", nome), el("p", "", t)); duo.append(d);
+      const d = el("div"); d.append(el("h3", "", nome), el("p", "", t)); col.append(d);
     });
-    folha("", duo);
+    duo.append(col); banda("escura", "", duo);
   }
-  fotos("Pesquisa", p.moodboard, "h", 3);
+  fotos("Moodboard", p.moodboard, "mosaico", "q");
 
   const cores = [...String(p.cores || "").matchAll(/([^#,;\n]*)#([0-9a-f]{6})\b/gi)];
-  if (cores.length || p.tecidosTexto || (p.tecidos || []).length) {
-    const partes = [];
+  if (cores.length || p.tecidosTexto || tem(p.tecidos)) {
+    const partes = [], carretel = document.body.dataset.tema === "armarinho";
     if (cores.length) {
-      const faixa = el("div", "cores");
+      const faixa = el("div", carretel ? "carreteis" : "cores");
       cores.forEach(([, nome, hex]) => {
         const q = el("div"), [r, g, b] = [0, 2, 4].map(i => parseInt(hex.substr(i, 2), 16));
-        q.style.background = "#" + hex;
-        q.style.color = r * .299 + g * .587 + b * .114 > 140 ? "#2b1d14" : "#fff";
-        if (nome.trim()) q.append(el("span", "", nome.trim()));
+        if (carretel) { const i = el("i"); i.style.setProperty("--cor", "#" + hex); q.append(i); }
+        else { q.style.background = "#" + hex; q.style.color = r * .299 + g * .587 + b * .114 > 140 ? "#2b1d14" : "#fff"; }
+        if (nome.trim()) q.append(el("b", "", nome.trim()));
         q.append(el("span", "", "#" + hex.toUpperCase()));
         faixa.append(q);
       });
       partes.push(faixa);
     }
     if (p.tecidosTexto) partes.push(el("h3", "", "Tecidos"), el("p", "", p.tecidosTexto));
-    if ((p.tecidos || []).length) partes.push(grade(p.tecidos, colunas(p.tecidos), "q"));
-    folha("Cores e tecidos", ...partes);
+    if (tem(p.tecidos)) { const g = grade(p.tecidos, "c4", "q"); g.style.marginTop = "30px"; partes.push(g); }
+    banda("branca", carretel ? "Cores e materiais" : "Cores e tecidos", ...partes);
   }
 
-  fotos("Croquis", p.croquis, "d");
-  fotos("Looks", p.final, "");
-  fotos("Desenho técnico", p.desenho, "q d", 3);
-  fotos("Ficha técnica", p.ficha, "inteira", 1);
-  fotos("Mapa de aviamentos", p.aviamentos, "q", 3);
-  fotos("Do risco à peça piloto", p.provas, "q", colunas(p.provas || []), p.ajustes);
+  fotos(p.estampaNome || "Estampa", p.estampa, "c1", "inteira");
+  fotos("Croquis", p.croquis, p.croquis && p.croquis.length === 4 ? "c4" : "", "d");
+  fotos("Looks", p.final, p.final && p.final.length === 4 ? "c4" : "", "", "branca");
+  fotos("Mapa de coleção", p.mapa, "c5", "d");
+  fotos("Desenho técnico", p.desenho, "c2", "d");
+
+  if (tem(p.ficha)) {
+    const caixa = el("div", "ficha"), lado = el("div");
+    lado.append(el("h2", "", "Ficha técnica"), el("p", "", p.fichaTexto || ""));
+    caixa.append(lado, grade(p.ficha, "c1", "inteira"));
+    banda("escura", "", caixa);
+  }
+  fotos("Mapa de aviamentos", p.aviamentos, "", "q", "branca");
+  if (tem(p.provas)) {
+    banda("", "Do risco à peça piloto", ...(p.ajustes ? [el("p", "", p.ajustes)] : []), grade(p.provas, "c4", "", true));
+  }
+
+  // Rodapé com o nome, os outros projetos e o e-mail.
+  const linha = el("div", "linha"); linha.append(...[...rodape.querySelectorAll("a")]);
+  rodape.replaceChildren(el("h2", "", C.nome), linha, el("p", "", C.titulo || ""));
 }
