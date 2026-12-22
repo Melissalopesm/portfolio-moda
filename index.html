@@ -367,9 +367,19 @@ body { overflow-x: clip; }
   </section>
 </main>
 
+<script src="config.js"></script>
 <script src="conteudo.js?v=7"></script>
 <script>
 (async () => {
+// Busca o conteúdo salvo pela administração (se estiver ligada) e só então monta o site.
+const { supabaseUrl, supabaseKey } = window.CONFIG;
+if (supabaseUrl) {
+  try {
+    const r = await fetch(supabaseUrl + "/rest/v1/conteudo?id=eq.1&select=dados", { headers: { apikey: supabaseKey }, signal: AbortSignal.timeout(5000) });
+    const linhas = r.ok ? await r.json() : [];
+    if (linhas[0]) Object.assign(window.CONTEUDO, linhas[0].dados);
+  } catch (e) { console.warn("Não foi possível buscar o conteúdo salvo.", e); }
+}
 const C = window.CONTEUDO;
 if (C.fotoSobre) { const f = document.getElementById("fotoSobre"); f.textContent = ""; const im = document.createElement("img"); im.src = C.fotoSobre; im.alt = "Melissa Lopes"; im.style.objectPosition = "center 20%"; f.append(im); }
 document.title = C.nome + " · Portfólio de moda";

@@ -6,6 +6,8 @@ Feito com HTML, CSS e JavaScript, sem instalação nem etapa de compilação. A 
 
 ## Como editar
 
+Entre em **/admin.html** com o seu e-mail e senha para trocar fotos e textos sem mexer no código. O que for salvo ali passa a valer no lugar do `conteudo.js`.
+
 Quase tudo está em `conteudo.js`: nome, resumo, projetos, experiência, formação, cursos, habilidades, texto do Sobre e contatos (e-mail, WhatsApp, Instagram, LinkedIn, disponibilidade). Deixe vazio o que não quiser mostrar.
 
 Para usar uma foto, salve em `fotos/` e escreva o caminho no campo `imagem` da peça, por exemplo `imagem: "fotos/vestido.jpg"`. Sem foto, o site mostra uma estampa.
@@ -22,6 +24,9 @@ Para ver o site no computador, rode `python -m http.server 5188` nesta pasta e a
 | `curriculo-melissa-lopes.pdf` | Arquivo do botão "Baixar currículo" |
 | `favicon.svg`, `og.png` | Ícone da aba e imagem de prévia do link |
 | `fotos/` | Fotos usadas via `conteudo.js` |
+| `admin.html`, `admin.css`, `admin.js` | Administração com login |
+| `config.js` | Endereço e chave pública do Supabase |
+| `supabase/001_admin.sql` | Tabelas e regras de acesso |
 
 Para gerar o PDF de novo depois de mudar o `curriculo.html`, imprima a página em PDF no Chrome (tamanho A4, sem cabeçalho e rodapé).
 
