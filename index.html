@@ -257,6 +257,7 @@ body { overflow-x: clip; }
 .cartela figcaption { margin-top: .6rem; font: 400 1.2rem/1 "Bebas Neue", sans-serif; letter-spacing: .06em; color: var(--claro); }
 @media (max-width: 860px) { .cartela-grade { grid-template-columns: repeat(3, 1fr); } }
 </style>
+<link rel="stylesheet" href="projetos.css">
 </head>
 <body>
 
@@ -312,6 +313,8 @@ body { overflow-x: clip; }
     </div>
   </section>
 
+  <div id="projetos"></div>
+
   <div class="corte costura" aria-hidden="true"><svg class="ic"><use href="#agu"/></svg>linha de costura</div>
 
   <div id="colecoes"></div>
@@ -363,6 +366,7 @@ body { overflow-x: clip; }
 </main>
 
 <script src="config.js"></script>
+<script src="projetos.js"></script>
 <script src="conteudo.js?v=8"></script>
 <script>
 (async () => {
@@ -434,6 +438,7 @@ document.getElementById("disp").textContent = C.contato.disponibilidade || "";
 if (C.contato.cv) { const a = el("a", "botao", "Baixar currículo"); a.href = C.contato.cv; a.setAttribute("download", ""); L.append(a); }
 if (C.contato.linkedin) { const a = el("a", "botao", "LinkedIn"); a.href = "https://www.linkedin.com/in/" + C.contato.linkedin; L.append(a); }
 if (C.contato.instagram) { const a = el("a", "botao", "Instagram"); a.href = "https://instagram.com/" + C.contato.instagram; L.append(a); }
+montarProjetos(C);
 })();
 </script>
 </body>

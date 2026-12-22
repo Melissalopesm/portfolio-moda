@@ -47,3 +47,7 @@ button.claro:hover { background: var(--vinho); color: #fff; }
 .barra button:not(.claro) { background: var(--claro); border-color: var(--claro); color: var(--vinho); }
 .barra .claro { color: var(--claro); border-color: var(--claro); }
 .barra a { color: var(--claro); font-weight: 600; }
+.miniaturas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.miniaturas div { width: 110px; text-align: center; }
+.miniaturas img { width: 110px; height: 110px; object-fit: cover; transform: none; padding: 5px; }
+.miniaturas button { margin: 0; }

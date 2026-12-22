@@ -26,13 +26,16 @@ function botao(texto, acao) {
 }
 
 // Reduz a foto antes de enviar. Redesenhar também remove a localização gravada pelo celular.
-async function reduzir(arquivo) {
+async function reduzir(arquivo, maximo = 1600) {
   const imagem = await createImageBitmap(arquivo, { imageOrientation: "from-image" });
-  const escala = Math.min(1, 1600 / Math.max(imagem.width, imagem.height));
+  const escala = Math.min(1, maximo / Math.max(imagem.width, imagem.height));
   const tela = el("canvas");
   tela.width = Math.round(imagem.width * escala);
   tela.height = Math.round(imagem.height * escala);
-  tela.getContext("2d").drawImage(imagem, 0, 0, tela.width, tela.height);
+  const pincel = tela.getContext("2d");
+  pincel.fillStyle = "#fff";
+  pincel.fillRect(0, 0, tela.width, tela.height);
+  pincel.drawImage(imagem, 0, 0, tela.width, tela.height);
   return new Promise(ok => tela.toBlob(ok, "image/jpeg", 0.85));
 }
 
@@ -62,6 +65,44 @@ function campoFoto(rotulo, objeto, chave) {
   const rot = el("label", "", rotulo);
   rot.append(entrada);
   caixa.append(previa, rot, botao("Tirar foto", () => { objeto[chave] = ""; entrada.value = ""; mostrar(); }));
+  mostrar();
+  return caixa;
+}
+
+// Várias fotos no mesmo campo.
+function campoFotos(rotulo, objeto, chave, maximo) {
+  objeto[chave] ||= [];
+  const caixa = el("div", "foto"), lista = el("div", "miniaturas");
+  const mostrar = () => lista.replaceChildren(...objeto[chave].map((url, i) => {
+    const item = el("div"), im = el("img");
+    im.src = url; im.alt = "";
+    item.append(im, botao("Tirar", () => { objeto[chave].splice(i, 1); mostrar(); }));
+    return item;
+  }));
+  const entrada = el("input");
+  entrada.type = "file";
+  entrada.accept = "image/*";
+  entrada.multiple = true;
+  entrada.addEventListener("change", async () => {
+    try {
+      for (const [i, arquivo] of [...entrada.files].entries()) {
+        avisar("Enviando foto " + (i + 1) + " de " + entrada.files.length + "…");
+        const nome = crypto.randomUUID() + ".jpg";
+        const { error } = await banco.storage.from("fotos")
+          .upload(nome, await reduzir(arquivo, maximo), { contentType: "image/jpeg" });
+        if (error) throw error;
+        objeto[chave].push(banco.storage.from("fotos").getPublicUrl(nome).data.publicUrl);
+        mostrar();
+      }
+      avisar("Fotos enviadas. Clique em “Salvar no site” para publicar.");
+    } catch (e) {
+      avisar("Não consegui enviar a foto. Use JPG ou PNG e tente de novo. (" + e.message + ")");
+    }
+    entrada.value = "";
+  });
+  const rot = el("label", "", rotulo);
+  rot.append(entrada);
+  caixa.append(rot, lista);
   mostrar();
   return caixa;
 }
@@ -101,6 +142,10 @@ function repetido(titulo, lista, campos, novo) {
 function desenhar() {
   for (const chave of ["colecoes", "processo", "experiencias", "formacoes", "habilidades"]) dados[chave] ||= [];
   dados.contato ||= {};
+  dados.projetos ||= [];
+  dados.estampas ||= [];
+  dados.estudo ||= {};
+  dados.backstage ||= {};
   // Ao redesenhar, mantém aberto o que estava aberto e abre o que acabou de ser criado.
   const antes = new Map([...document.querySelectorAll("#campos details")].map(s => [caminho(s), s.open]));
   const colecoes = dados.colecoes.map((c, i) => grupo("Projetos " + (i + 1),
@@ -122,6 +167,24 @@ function desenhar() {
       dados.colecoes.push({ nome: "", ano: "", descricao: "", materiais: "", pecas: [] });
       desenhar();
     }),
+    repetido("Projeto completo", dados.projetos,
+      p => [campo("Nome do projeto", p, "titulo"), campo("Briefing", p, "briefing", true), campo("Público", p, "publico", true),
+        campoFotos("Moodboard", p, "moodboard"), campo("Cores (códigos, ex.: #89023E #436436)", p, "cores"),
+        campo("Sobre os tecidos", p, "tecidosTexto", true), campoFotos("Fotos dos tecidos", p, "tecidos"),
+        campoFotos("Croquis", p, "croquis"), campoFotos("Desenho técnico (frente e costas)", p, "desenho", 2400),
+        campoFotos("Ficha técnica (imagem legível)", p, "ficha", 2400),
+        campo("Ajustes feitos nas provas", p, "ajustes", true), campoFotos("Protótipo e provas", p, "provas"),
+        campoFotos("Peça final", p, "final")],
+      () => ({ titulo: "" })),
+    grupo("Estudo de caso (QR Code)", campo("Título", dados.estudo, "titulo"), campo("O problema", dados.estudo, "problema", true),
+      campo("O que eu fiz", dados.estudo, "acao", true), campo("O que mudou", dados.estudo, "resultado", true),
+      campoFotos("Registros", dados.estudo, "fotos")),
+    repetido("Estampa", dados.estampas,
+      x => [campo("Nome", x, "nome"), campo("Texto", x, "texto", true), campoFotos("Rapport", x, "rapport"),
+        campoFotos("Variações de cor", x, "variacoes")],
+      () => ({ nome: "" })),
+    grupo("Backstage", campo("Créditos do desfile e das fotos", dados.backstage, "creditos", true),
+      campoFotos("Fotos", dados.backstage, "fotos")),
     repetido("Processo criativo", dados.processo,
       p => [campo("Etapa", p, "passo"), campo("Texto", p, "texto", true)], () => ({ passo: "", texto: "" })),
     repetido("Experiência", dados.experiencias,
@@ -143,8 +206,7 @@ function desenhar() {
 }
 
 // Só as fotos enviadas pela administração (as da pasta fotos/ do projeto ficam de fora).
-const fotosDe = d => [d.fotoSobre, ...(d.colecoes || []).flatMap(c => c.pecas.map(p => p.imagem))]
-  .filter(u => u && u.startsWith(window.CONFIG.supabaseUrl));
+const fotosDe = d => JSON.stringify(d).split('"').filter(u => u.startsWith(window.CONFIG.supabaseUrl + "/storage/"));
 
 async function abrirPainel() {
   const { data: admin, error } = await banco.rpc("is_admin");

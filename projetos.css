@@ -1,0 +1,16 @@
+/* Só aparece quando há conteúdo preenchido na administração. */
+.projeto { margin: 10vh 3vw 0; padding: 3rem 2.4rem; background: var(--papel); color: var(--vinho); border-radius: 8px; box-shadow: 0 20px 40px rgb(0 0 0 / .3); }
+.projeto h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); margin: .4rem 0 1rem; }
+.p-etiqueta { font-size: .78rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--laranja); }
+.p-bloco { border-top: 1px dashed var(--vinho); padding: 1.4rem 0 1rem; }
+.p-bloco h3 { font-size: 1.7rem; margin-bottom: .8rem; color: var(--musgo); }
+.p-bloco p { max-width: 68ch; margin-bottom: 1rem; white-space: pre-line; }
+.p-bloco p:empty { display: none; }
+.p-fotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem; align-items: start; }
+.p-fotos a { background: #fff; padding: 8px; box-shadow: 0 6px 16px rgb(0 0 0 / .18); }
+.p-fotos img { display: block; width: 100%; height: auto; }
+.p-fotos.inteira { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.p-fotos.ficha { grid-template-columns: minmax(0, 900px); justify-content: center; }
+.p-cores { display: flex; flex-wrap: wrap; gap: .8rem; margin-bottom: 1rem; }
+.p-cores span { padding-top: 70px; width: 92px; font-size: .72rem; font-weight: 600; letter-spacing: .08em; background: linear-gradient(var(--amostra) 0 62px, transparent 62px); }
+@media (max-width: 700px) { .projeto { margin: 6vh 12px 0; padding: 2rem 1.1rem; } }
