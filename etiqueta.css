@@ -1,0 +1,11 @@
+/* Etiqueta de gola no fim de cada página. */
+.gola { position: relative; width: min(100% - 40px, 340px); margin: 3.5rem auto 0; padding: 1.3rem 2.2rem 1.1rem; text-align: center; color: #87003a; background: #f5f7ed repeating-linear-gradient(90deg, rgb(0 0 0 / .035) 0 1px, transparent 1px 3px); box-shadow: 0 10px 22px rgb(0 0 0 / .35); transform: rotate(-1.5deg); font-family: "Inter Tight", Arial, sans-serif; line-height: 1.4; }
+/* pespontos que prendem a etiqueta nas laterais */
+.gola::before, .gola::after { content: ""; position: absolute; top: 8px; bottom: 8px; border-left: 2px dashed #436436; }
+.gola::before { left: 12px; }
+.gola::after { right: 12px; }
+.gola span { display: block; font-size: .62rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: #436436; }
+.gola strong { display: block; margin: .25rem 0 .1rem; font: 400 2.3rem/1 "Bebas Neue", Impact, sans-serif; letter-spacing: .06em; }
+.gola em { display: block; margin-bottom: .7rem; font-style: normal; font-size: .9rem; }
+.gola i { font-style: normal; color: #e2497a; }
+.gola span.rodape { border-top: 1px solid #87003a33; padding-top: .6rem; }
