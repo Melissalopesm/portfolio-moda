@@ -107,7 +107,10 @@ function montarPagina(C, chave) {
     banda("branca", carretel ? "Cores e materiais" : "Cores e tecidos", ...partes);
   }
 
-  fotos(p.estampaNome || "Estampa", p.estampa, "c1", "inteira");
+  if (tem(p.estampa)) {
+    const g = grade(p.estampa, p.estampa.length === 3 ? "tres" : "c1", "inteira");
+    banda("", p.estampaNome || "Estampa", ...(p.estampaTexto ? [el("p", "antes", p.estampaTexto)] : []), g);
+  }
   fotos("Croquis", p.croquis, p.croquis && p.croquis.length === 4 ? "c4" : "", "d");
   fotos("Looks", p.final, p.final && p.final.length === 4 ? "c4" : "", "", "branca");
   fotos("Mapa de coleção", p.mapa, "c5", "d");

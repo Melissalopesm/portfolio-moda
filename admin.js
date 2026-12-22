@@ -188,7 +188,7 @@ function desenhar() {
           campo("Briefing", p, "briefing", true), campo("Público", p, "publico", true),
           fotos("Moodboard / pesquisa", "moodboard"), campo("Cores (ex.: Cru #F3EDDD)", p, "cores"),
           campo("Sobre os tecidos", p, "tecidosTexto", true), fotos("Fotos dos tecidos", "tecidos"),
-          campo("Nome da estampa", p, "estampaNome"), fotos("Estampa (imagens)", "estampa", 2400),
+          campo("Nome da estampa", p, "estampaNome"), campo("Texto da estampa", p, "estampaTexto"), fotos("Estampa (imagens)", "estampa", 2400),
           fotos("Croquis", "croquis"), fotos("Peça final / looks", "final"), fotos("Mapa de coleção", "mapa"),
           fotos("Desenho técnico (frente e costas)", "desenho", 2400), campo("Texto ao lado da ficha", p, "fichaTexto", true), fotos("Ficha técnica (imagem legível)", "ficha", 2400),
           fotos("Mapa de aviamentos", "aviamentos"),
