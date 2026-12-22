@@ -72,7 +72,7 @@ window.CONTEUDO = {
   habilidades: ["Inglês", "Espanhol intermediário", "Corel Draw", "Illustrator", "Photoshop", "Canva", "Excel", "Pacote Office", "Lark", "Affinity", "Inkscape"],
 
   fotoSobre: "fotos/retrato.jpg",
-  sobre: "Assistente de Estilo com experiência prática no fluxo produtivo da confecção, atuando no apoio ao estilo, PCP e operações, desenvolvimento de fichas e desenhos técnicos, pesquisa de tendências, seleção de tecidos e aviamentos e relacionamento com oficinas e fornecedores. Formada em Assistente de Estilo (SENAI) e Tecnologia em Produção de Vestuário (SENAI Antoine Skaf). Próximo passo: Técnico em Modelagem pelo Senac.",
+  sobre: "Gosto da parte em que a ideia vira peça: escolher o tecido, fechar a ficha, acompanhar a prova. Transito entre estilo e produção, e é aí que trabalho melhor. Próximo passo: Técnico em Modelagem pelo Senac.",
 
   // Deixe vazio o que não quiser mostrar.
   contato: {

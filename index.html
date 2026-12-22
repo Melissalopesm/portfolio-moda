@@ -146,9 +146,6 @@ body { overflow-x: clip; }
 /* Código de barras no fim da página */
 .rodape-cod { margin-top: 2.4rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; }
 .rodape-cod .mono { color: var(--claro); }
-.codigo { background: var(--papel); color: var(--vinho); padding: .55rem .8rem .35rem; box-shadow: 0 10px 22px rgb(0 0 0 / .35); transform: rotate(-.8deg); }
-.barras-cod { width: 150px; height: 38px; background: repeating-linear-gradient(90deg, var(--vinho) 0 2px, transparent 2px 4px, var(--vinho) 4px 5px, transparent 5px 9px, var(--vinho) 9px 12px, transparent 12px 14px, var(--vinho) 14px 15px, transparent 15px 18px); }
-.codigo span { display: block; margin-top: .25rem; text-align: center; font-size: .66rem; font-weight: 600; letter-spacing: .22em; }
 
 /* Etiquetas de composição no fim da página */
 .etiquetas { margin-top: 5rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
@@ -357,18 +354,16 @@ body { overflow-x: clip; }
     <div class="etiquetas">
       <div class="etq"><b data-nome>Melissa Lopes</b><p>100% autoral · feito à mão</p><div class="cuidados" aria-hidden="true"><svg><use href="#tub"/></svg><svg><use href="#tri"/></svg><svg><use href="#fe"/></svg><svg><use href="#sq"/></svg></div></div>
       <div class="etq"><b>Contato</b><p id="et-email"></p><p>WhatsApp disponível</p></div>
-      <div class="etq"><b>Composição</b><p>Ideia 60% · Tecido 40%</p><p>Lavar com carinho</p></div>
     </div>
     <div class="rodape-cod">
       <span class="mono"><span data-nome>Melissa Lopes</span> · Portfólio de moda</span>
-      <div class="codigo" aria-hidden="true"><div class="barras-cod"></div><span>7 891026 000125</span></div>
     </div>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tes" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.5 7.8 21 18M8.5 16.2 21 6"/></symbol><symbol id="agu" viewBox="0 0 24 24"><path d="M4 20 17 7M17 7a2.2 2.2 0 1 0 3-3 2.2 2.2 0 0 0-3 3M19 5c4 6-3 8-5 11s2 5 6 3"/></symbol><symbol id="tub" viewBox="0 0 24 24"><path d="M3 8h18l-2 11H5z"/><path d="M7 13c1.5-1 3 1 5 0s3.5 1 5 0"/></symbol><symbol id="tri" viewBox="0 0 24 24"><path d="M12 4l9 16H3z"/></symbol><symbol id="sq" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><circle cx="12" cy="12" r="5"/></symbol><symbol id="fe" viewBox="0 0 24 24"><path d="M3 17h18c0-5-3-8-8-8H8z"/><path d="M7 20h10"/></symbol></svg>
   </section>
 </main>
 
 <script src="config.js"></script>
-<script src="conteudo.js?v=7"></script>
+<script src="conteudo.js?v=8"></script>
 <script>
 (async () => {
 // Busca o conteúdo salvo pela administração (se estiver ligada) e só então monta o site.
