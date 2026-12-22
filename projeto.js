@@ -42,7 +42,6 @@ function montarPagina(C, chave) {
   const abre = el("div", "w abre"), texto = el("div"), assina = el("div", "assina");
   assina.append(el("p", "", PROJETOS.frase(p)), el("p", "", C.nome + "\nProjeto autoral"));
   texto.append(el("h1", "", p.titulo), assina); abre.append(texto);
-  if (p.capa && !cena) { const im = el("img"); im.src = p.capa; im.alt = "Capa de " + p.titulo; abre.classList.add("com-foto"); abre.append(im); }
   // Fita métrica numerada.
   const fita = el("div", "fita"); fita.setAttribute("aria-hidden", "true");
   for (let v = 0; v < 2; v++) for (let n = 1; n <= 40; n++) fita.append(el("span", "", String(n)));
