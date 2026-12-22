@@ -17,7 +17,7 @@
 
 .cartoes { margin: 10vh 3vw 0; padding: clamp(1.5rem, 4vw, 3rem); background: var(--claro); color: var(--vinho); border-radius: 8px; box-shadow: 0 20px 44px rgb(0 0 0 / .4); }
 .cartoes h2 { font-size: clamp(2.8rem, 5.5vw, 5rem); margin-bottom: 1.6rem; }
-.cartoes-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.8rem; align-items: start; }
+.cartoes-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.8rem; align-items: stretch; }
 .cartao { display: block; color: var(--musgo); text-decoration: none; background: var(--papel); padding: 14px 14px 20px; box-shadow: 0 8px 18px rgb(0 0 0 / .2); }
 .cartao img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-bottom: 14px; }
 .cartao strong { display: block; font: 400 2.3rem/1 "Bebas Neue", Impact, sans-serif; color: var(--vinho); margin-bottom: .4rem; }
