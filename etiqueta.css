@@ -9,3 +9,11 @@
 .gola em { display: block; margin-bottom: .7rem; font-style: normal; font-size: .9rem; }
 .gola i { font-style: normal; color: #e2497a; }
 .gola span.rodape { border-top: 1px solid #87003a33; padding-top: .6rem; }
+/* Página inicial: três etiquetas com a mesma estrutura (nome, destaque, texto e rodapé). */
+.etiquetas { align-items: stretch; }
+.etiquetas .etq, .etiquetas .gola { display: flex; flex-direction: column; align-items: center; text-align: center; width: auto; margin: 0; padding: 1.3rem 2rem 1.1rem; }
+.etiquetas .topo-etq { font-size: .62rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--musgo); }
+.etiquetas .etq b { margin: .25rem 0 .1rem; font-size: 2.3rem; }
+.etiquetas .etq p { font-size: .9rem; overflow-wrap: anywhere; }
+.etiquetas .rodape { display: flex; justify-content: center; align-items: center; gap: .6rem; align-self: stretch; min-height: 2.4rem; margin-top: auto; padding-top: .6rem; border-top: 1px solid #87003a33; font-size: .62rem; font-weight: 600; letter-spacing: .24em; text-transform: uppercase; color: var(--musgo); }
+.etiquetas p, .etiquetas em { margin-bottom: .7rem; }
