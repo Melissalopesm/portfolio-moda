@@ -56,4 +56,16 @@ footer .linha{display:flex;flex-wrap:wrap;gap:14px;align-items:center}footer .li
 .bt{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:24px;border:2px solid currentColor;font-weight:600;text-decoration:none;overflow-wrap:anywhere}
 @media(max-width:760px){.abre.com-foto,.ficha{grid-template-columns:minmax(0,1fr)}.abre img{max-width:300px}.assina p+p{text-align:left;margin-left:0}.g,.g.c4,.g.c5{grid-template-columns:repeat(2,minmax(0,1fr))}.g.c1{grid-template-columns:minmax(0,1fr)}.g.mosaico{grid-template-columns:repeat(2,minmax(0,1fr))}.cores{display:block}.cores div{min-height:64px;flex-direction:row;align-items:center;justify-content:space-between}}
 .g.tres{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.looks{list-style:none;margin:0;padding:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.looks li{border-top:6px solid var(--titulo);padding-top:14px}.looks b{display:block;font:var(--peso-t) 28px/1.2 var(--fonte-t)}
+/* Drama Doméstico: cores e letra próprias do projeto. */
+body[data-tema="drama-domestico"]{--fundo:#fff6e6;--tinta:#141414;--titulo:#d3121e;--faixa:#e8588a;--faixa-tinta:#141414;--sub:#f5b800;--rodape:#0e5a43;--fonte-t:"Dela Gothic One",Impact,sans-serif;--peso-t:400}
+body[data-tema="drama-domestico"] header{background:#87003a;color:#f5f7ed}
+.cena{display:block;width:100%;height:clamp(230px,45.7vw,640px);object-fit:cover}
+body[data-tema="drama-domestico"] .abre{max-width:none;background:var(--titulo);color:var(--fundo);padding-inline:max(20px,4vw,calc((100% - 1240px)/2 + 50px))}
+body[data-tema="drama-domestico"] h1{font-size:clamp(42px,11.5vw,164px);line-height:1.04;color:var(--fundo);width:min-content}
+body[data-tema="drama-domestico"] .banda.escura h3{color:var(--tinta)}
+body[data-tema="drama-domestico"] footer{color:var(--fundo)}
+.ladrilho{display:block;position:relative;height:clamp(280px,42vw,600px)}.ladrilho img{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+@media(max-width:760px){body[data-tema="drama-domestico"] .g.tres{grid-template-columns:minmax(0,1fr);gap:28px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

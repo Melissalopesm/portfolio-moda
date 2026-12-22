@@ -53,3 +53,5 @@ button.claro:hover { background: var(--vinho); color: #fff; }
 .miniaturas button { margin: 0; }
 .miniaturas div { width: 150px; }
 .miniaturas input { font-size: .8rem; padding: .35rem .5rem; margin: .3rem 0; }
+label.marcar { display: flex; align-items: center; gap: .6rem; min-height: 44px; font-size: .85rem; cursor: pointer; }
+label.marcar input { width: 22px; height: 22px; margin: 0; accent-color: var(--vinho); }

@@ -14,7 +14,7 @@
 function montarPagina(C, chave) {
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
   const main = document.querySelector("main"), rodape = document.querySelector("footer .w");
-  const todos = (C.projetos || []).filter(p => p.titulo);
+  const todos = PROJETOS.visiveis(C);
   const p = todos.find(x => PROJETOS.chave(x) === chave);
   document.querySelectorAll("[data-nome]").forEach(e => e.textContent = C.nome);
   main.replaceChildren();
@@ -36,16 +36,19 @@ function montarPagina(C, chave) {
   document.querySelector('meta[name="description"]').content = PROJETOS.frase(p);
   document.body.dataset.tema = PROJETOS.chave(p);
 
-  // Abertura: toldo ou gavetas de botões, título e assinatura.
+  // Abertura: toldo, gavetas de botões ou cena desenhada, título e assinatura.
+  const cena = document.body.dataset.tema === "drama-domestico";
   const arte = el("div", "arte"); arte.setAttribute("aria-hidden", "true");
   const abre = el("div", "w abre"), texto = el("div"), assina = el("div", "assina");
   assina.append(el("p", "", PROJETOS.frase(p)), el("p", "", C.nome + "\nProjeto autoral"));
   texto.append(el("h1", "", p.titulo), assina); abre.append(texto);
-  if (p.capa) { const im = el("img"); im.src = p.capa; im.alt = "Capa de " + p.titulo; abre.classList.add("com-foto"); abre.append(im); }
+  if (p.capa && !cena) { const im = el("img"); im.src = p.capa; im.alt = "Capa de " + p.titulo; abre.classList.add("com-foto"); abre.append(im); }
   // Fita métrica numerada.
   const fita = el("div", "fita"); fita.setAttribute("aria-hidden", "true");
   for (let v = 0; v < 2; v++) for (let n = 1; n <= 40; n++) fita.append(el("span", "", String(n)));
-  main.append(arte, abre, fita);
+  if (cena && p.capa) { const im = el("img", "cena"); im.src = p.capa; im.alt = ""; main.append(im); }
+  else main.append(arte);
+  main.append(abre, fita);
 
   const banda = (classe, nome, ...filhos) => {
     const s = el("section", "banda" + (classe ? " " + classe : "")), w = el("div", "w");
@@ -56,7 +59,7 @@ function montarPagina(C, chave) {
   const grade = (lista, classe, formato, numerar) => {
     const g = el("div", "g " + classe);
     lista.forEach((url, i) => {
-      const [nome, ...resto] = String((p.legendas || {})[url] || "").split("|").map(x => x.trim());
+      const [nome, ...resto] = String((p.legendas || {})[url] || (lista === p.final && tem(p.looks) && p.looks[i] ? "Look " + (i + 1) + "|" + p.looks[i] : "")).split("|").map(x => x.trim());
       const fig = el("figure"), a = el("a", "foto " + formato), im = el("img");
       a.href = url; a.target = "_blank"; a.rel = "noopener"; a.title = "Abrir em tamanho real";
       im.src = url; im.alt = nome || p.titulo + " " + (i + 1); im.loading = "lazy";
@@ -78,12 +81,14 @@ function montarPagina(C, chave) {
 
   if (p.destaque || p.briefing || p.publico) {
     const duo = el("div", "duo"), col = el("div");
+    // Sem frase de destaque, Conceito e Para quem ficam lado a lado.
     if (p.destaque) duo.append(el("h2", "", p.destaque));
     [["Conceito", p.briefing], ["Para quem", p.publico]].forEach(([nome, t]) => {
       if (!t) return;
-      const d = el("div"); d.append(el("h3", "", nome), el("p", "", t)); col.append(d);
+      const d = el("div"); d.append(el("h3", "", nome), el("p", "", t)); (p.destaque ? col : duo).append(d);
     });
-    duo.append(col); banda("escura", "", duo);
+    if (p.destaque) duo.append(col);
+    banda("escura", "", duo);
   }
   fotos("Moodboard", p.moodboard, "mosaico", "q");
 
@@ -107,7 +112,26 @@ function montarPagina(C, chave) {
     banda("branca", carretel ? "Cores e materiais" : "Cores e tecidos", ...partes);
   }
 
-  if (tem(p.estampa)) {
+  // Sem foto dos looks, ficam só os nomes, numerados.
+  if (!tem(p.final) && tem(p.looks)) {
+    const l = el("ol", "looks");
+    p.looks.forEach((nome, i) => { const li = el("li"); li.append(el("b", "", "Look " + (i + 1)), el("span", "", nome)); l.append(li); });
+    banda("", "Looks", l);
+  }
+  // Na cena desenhada, as estampas aparecem repetidas, como tecido.
+  if (cena && tem(p.estampa)) {
+    const g = el("div", "g tres");
+    p.estampa.forEach((url, i) => {
+      const nome = (p.legendas || {})[url] || "Estampa " + (i + 1);
+      const fig = el("figure"), a = el("a", "ladrilho"), im = el("img");
+      a.href = url; a.target = "_blank"; a.rel = "noopener"; a.title = "Abrir em tamanho real";
+      a.style.backgroundImage = 'url("' + url + '")';
+      if (!/\.svg$/i.test(url)) a.style.backgroundSize = "280px auto";
+      im.src = url; im.alt = "Estampa " + nome;
+      a.append(im); fig.append(a, el("figcaption", "", nome)); g.append(fig);
+    });
+    banda("", p.estampaNome || "Estampas", ...(p.estampaTexto ? [el("p", "antes", p.estampaTexto)] : []), g);
+  } else if (tem(p.estampa)) {
     const g = grade(p.estampa, p.estampa.length === 3 ? "tres" : "c1", "inteira");
     banda("", p.estampaNome || "Estampa", ...(p.estampaTexto ? [el("p", "antes", p.estampaTexto)] : []), g);
   }

@@ -18,6 +18,16 @@ function campo(rotulo, objeto, chave, longo) {
   return caixa;
 }
 
+// Caixa de marcar; sem nada salvo, começa marcada.
+function marcar(rotulo, objeto, chave) {
+  const caixa = el("label", "marcar"), entrada = el("input");
+  entrada.type = "checkbox";
+  entrada.checked = objeto[chave] !== false;
+  entrada.addEventListener("change", () => { objeto[chave] = entrada.checked; });
+  caixa.append(entrada, rotulo);
+  return caixa;
+}
+
 function botao(texto, acao) {
   const b = el("button", "claro", texto);
   b.type = "button";
@@ -184,12 +194,12 @@ function desenhar() {
         // Guarda o endereço da página para ele não mudar se o nome mudar.
         if (p.titulo) p.slug ||= PROJETOS.slug(p.titulo);
         const fotos = (rotulo, chave, maximo) => campoFotos(rotulo, p, chave, maximo, p.legendas);
-        return [campo("Nome do projeto", p, "titulo"), campoFoto("Capa", p, "capa"), campo("Frase de abertura", p, "frase", true), campo("Frase de destaque do conceito", p, "destaque", true),
+        return [campo("Nome do projeto", p, "titulo"), marcar("Mostrar no site", p, "mostrar"), campoFoto("Capa", p, "capa"), campo("Frase de abertura", p, "frase", true), campo("Frase de destaque do conceito", p, "destaque", true),
           campo("Briefing", p, "briefing", true), campo("Público", p, "publico", true),
           fotos("Moodboard / pesquisa", "moodboard"), campo("Cores (ex.: Cru #F3EDDD)", p, "cores"),
           campo("Sobre os tecidos", p, "tecidosTexto", true), fotos("Fotos dos tecidos", "tecidos"),
           campo("Nome da estampa", p, "estampaNome"), campo("Texto da estampa", p, "estampaTexto"), fotos("Estampa (imagens)", "estampa", 2400),
-          fotos("Croquis", "croquis"), fotos("Peça final / looks", "final"), fotos("Mapa de coleção", "mapa"),
+          fotos("Croquis", "croquis"), campoLista("Looks (um por linha)", p, "looks", "\n"), fotos("Peça final / looks", "final"), fotos("Mapa de coleção", "mapa"),
           fotos("Desenho técnico (frente e costas)", "desenho", 2400), campo("Texto ao lado da ficha", p, "fichaTexto", true), fotos("Ficha técnica (imagem legível)", "ficha", 2400),
           fotos("Mapa de aviamentos", "aviamentos"),
           campo("Ajustes feitos nas provas", p, "ajustes", true), fotos("Protótipo e provas", "provas")];

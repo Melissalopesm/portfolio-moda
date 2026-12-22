@@ -34,7 +34,7 @@
 
   // Um cartão por projeto, no começo de "Coleções".
   function cartoes(C) {
-    const todos = (C.projetos || []).filter(p => p.titulo);
+    const todos = PROJETOS.visiveis(C);
     if (!todos.length) return;
     const caixa = el("div", "cartoes"), grade = el("div", "cartoes-grade");
     todos.forEach(p => {
