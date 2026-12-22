@@ -99,6 +99,11 @@ body { overflow-x: clip; }
 .fab::after { content: ""; position: absolute; inset: 7px; border: 1.5px dashed rgb(255 255 255 / .7); pointer-events: none; }
 .fab img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .amostra .fab { aspect-ratio: 4 / 5; }
+/* Peças das coleções: desenho e ficha aparecem inteiros, sem corte. */
+.amostra .fab:has(> .inteira) { background: #fff; }
+.amostra .fab:has(> .inteira)::after { display: none; }
+.amostra .fab .inteira { position: absolute; inset: 0; }
+.amostra .fab .inteira img { object-fit: contain; }
 .amostra:nth-child(2) .fab { transform: rotate(-1.5deg); }
 .amostra:nth-child(3) .fab { transform: rotate(1.2deg); }
 .amostra:nth-child(4) .fab { transform: rotate(-.8deg); }
@@ -394,7 +399,7 @@ C.colecoes.forEach((c, i) => {
   c.pecas.forEach((p, j) => {
     const item = el("figure", "amostra"), box = el("div", "fab");
     box.classList.add("est-" + prints[(i * 2 + j) % prints.length]);
-    if (p.imagem) { const im = el("img"); im.src = p.imagem; im.alt = p.nome; box.append(im); }
+    if (p.imagem) { const lk = el("a", "inteira"), im = el("img"); lk.href = p.imagem; lk.target = "_blank"; lk.rel = "noopener"; lk.title = "Abrir em tamanho real"; im.src = p.imagem; im.alt = p.nome; lk.append(im); box.append(lk); }
     const leg = el("figcaption"); leg.append(el("b", "", p.nome), el("span", "", p.composicao || ""));
     item.append(box, leg); f.append(item);
   });
