@@ -23,7 +23,8 @@ Para ver o site no computador, rode `python -m http.server 5188` nesta pasta e a
 | `curriculo.html` | Currículo para imprimir; o PDF é gerado a partir dele |
 | `curriculo-melissa-lopes.pdf` | Arquivo do botão "Baixar currículo" |
 | `favicon.svg`, `og.png` | Ícone da aba e imagem de prévia do link |
-| `projetos.js`, `projetos.css` | Projetos completos, estudo de caso, estamparia e backstage (aparecem só quando preenchidos) |
+| `projetos.js`, `projetos.css` | Cartões dos projetos, estudo de caso, estamparia e backstage na página inicial |
+| `feira-de-domingo.html`, `armarinho.html`, `projeto.html` | Página de cada projeto (`projeto.js`, `projeto.css`, `projetos-comum.js`) |
 | `fotos/` | Fotos usadas via `conteudo.js` |
 | `admin.html`, `admin.css`, `admin.js` | Administração com login |
 | `config.js` | Endereço e chave pública do Supabase |

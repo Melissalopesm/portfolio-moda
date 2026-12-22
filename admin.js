@@ -70,13 +70,24 @@ function campoFoto(rotulo, objeto, chave) {
 }
 
 // Várias fotos no mesmo campo.
-function campoFotos(rotulo, objeto, chave, maximo) {
+function campoFotos(rotulo, objeto, chave, maximo, legendas) {
   objeto[chave] ||= [];
   const caixa = el("div", "foto"), lista = el("div", "miniaturas");
   const mostrar = () => lista.replaceChildren(...objeto[chave].map((url, i) => {
     const item = el("div"), im = el("img");
     im.src = url; im.alt = "";
-    item.append(im, botao("Tirar", () => { objeto[chave].splice(i, 1); mostrar(); }));
+    item.append(im);
+    if (legendas) {
+      const legenda = el("input");
+      legenda.value = legendas[url] || "";
+      legenda.placeholder = "Título | descrição";
+      legenda.setAttribute("aria-label", "Legenda da foto " + (i + 1));
+      legenda.addEventListener("input", () => {
+        if (legenda.value.trim()) legendas[url] = legenda.value.trim(); else delete legendas[url];
+      });
+      item.append(legenda);
+    }
+    item.append(botao("Tirar", () => { objeto[chave].splice(i, 1); if (legendas) delete legendas[url]; mostrar(); }));
     return item;
   }));
   const entrada = el("input");
@@ -168,13 +179,20 @@ function desenhar() {
       desenhar();
     }),
     repetido("Projeto completo", dados.projetos,
-      p => [campo("Nome do projeto", p, "titulo"), campo("Briefing", p, "briefing", true), campo("Público", p, "publico", true),
-        campoFotos("Moodboard", p, "moodboard"), campo("Cores (códigos, ex.: #89023E #436436)", p, "cores"),
-        campo("Sobre os tecidos", p, "tecidosTexto", true), campoFotos("Fotos dos tecidos", p, "tecidos"),
-        campoFotos("Croquis", p, "croquis"), campoFotos("Desenho técnico (frente e costas)", p, "desenho", 2400),
-        campoFotos("Ficha técnica (imagem legível)", p, "ficha", 2400),
-        campo("Ajustes feitos nas provas", p, "ajustes", true), campoFotos("Protótipo e provas", p, "provas"),
-        campoFotos("Peça final", p, "final")],
+      p => {
+        p.legendas ||= {};
+        // Guarda o endereço da página para ele não mudar se o nome mudar.
+        if (p.titulo) p.slug ||= PROJETOS.slug(p.titulo);
+        const fotos = (rotulo, chave, maximo) => campoFotos(rotulo, p, chave, maximo, p.legendas);
+        return [campo("Nome do projeto", p, "titulo"), campoFoto("Capa", p, "capa"), campo("Frase de abertura", p, "frase", true),
+          campo("Briefing", p, "briefing", true), campo("Público", p, "publico", true),
+          fotos("Moodboard / pesquisa", "moodboard"), campo("Cores (ex.: Cru #F3EDDD)", p, "cores"),
+          campo("Sobre os tecidos", p, "tecidosTexto", true), fotos("Fotos dos tecidos", "tecidos"),
+          fotos("Croquis", "croquis"), fotos("Peça final / looks", "final"),
+          fotos("Desenho técnico (frente e costas)", "desenho", 2400), fotos("Ficha técnica (imagem legível)", "ficha", 2400),
+          fotos("Mapa de aviamentos", "aviamentos"),
+          campo("Ajustes feitos nas provas", p, "ajustes", true), fotos("Protótipo e provas", "provas")];
+      },
       () => ({ titulo: "" })),
     grupo("Estudo de caso (QR Code)", campo("Título", dados.estudo, "titulo"), campo("O problema", dados.estudo, "problema", true),
       campo("O que eu fiz", dados.estudo, "acao", true), campo("O que mudou", dados.estudo, "resultado", true),

@@ -1,4 +1,4 @@
-// Projetos completos, estudo de caso, estamparia e backstage.
+// Cartões dos projetos, estudo de caso, estamparia e backstage.
 // Cada parte só aparece no site quando tem conteúdo. Tudo é preenchido em admin.html.
 (() => {
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; };
@@ -32,23 +32,24 @@
     document.getElementById("projetos").append(s);
   }
 
+  // Um cartão por projeto, no começo de "Coleções".
+  function cartoes(C) {
+    const todos = (C.projetos || []).filter(p => p.titulo);
+    if (!todos.length) return;
+    const caixa = el("div", "cartoes"), grade = el("div", "cartoes-grade");
+    todos.forEach(p => {
+      const a = el("a", "cartao"); a.href = PROJETOS.endereco(p);
+      if (p.capa) { const im = el("img"); im.src = p.capa; im.alt = ""; im.loading = "lazy"; a.append(im); }
+      a.append(el("strong", "", p.titulo), el("span", "", PROJETOS.frase(p)));
+      grade.append(a);
+    });
+    caixa.append(el("h2", "", "Projetos autorais"), grade);
+    document.getElementById("colecoes").prepend(caixa);
+    if (location.hash === "#colecoes") document.getElementById("colecoes").scrollIntoView();
+  }
+
   window.montarProjetos = C => {
-    (C.projetos || []).forEach((p, i) => secao("Projeto " + String(i + 1).padStart(2, "0"), p.titulo, c => {
-      bloco(c, "Briefing e público", [p.briefing, p.publico && "Público: " + p.publico].filter(Boolean).join("\n\n"));
-      bloco(c, "Moodboard", "", p.moodboard);
-      const cores = String(p.cores || "").match(/#[0-9a-f]{6}\b/gi) || [];
-      if (cores.length || tem(p.tecidos) || tem(p.tecidosTexto)) {
-        bloco(c, "Cartela de cores e tecidos", p.tecidosTexto || " ", p.tecidos);
-        const faixa = el("div", "p-cores");
-        cores.forEach(cor => { const q = el("span", "", cor.toUpperCase()); q.style.setProperty("--amostra", cor); faixa.append(q); });
-        if (cores.length) c.lastChild.querySelector("h3").after(faixa);
-      }
-      bloco(c, "Croquis", "", p.croquis);
-      bloco(c, "Desenho técnico · frente e costas", "", p.desenho, "inteira");
-      bloco(c, "Ficha técnica", "", p.ficha, "ficha");
-      bloco(c, "Protótipo, provas e ajustes", p.ajustes, p.provas);
-      bloco(c, "Peça final", "", p.final);
-    }));
+    cartoes(C);
 
     const e = C.estudo || {};
     secao("Estudo de caso", e.titulo, c => {
