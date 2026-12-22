@@ -39,7 +39,8 @@
     const caixa = el("div", "cartoes"), grade = el("div", "cartoes-grade");
     todos.forEach(p => {
       const a = el("a", "cartao"); a.href = PROJETOS.endereco(p);
-      if (p.capa) { const im = el("img"); im.src = p.capa; im.alt = ""; im.loading = "lazy"; a.append(im); }
+      const imagem = p.cartao || p.capa;
+      if (imagem) { const im = el("img"); im.src = imagem; im.alt = ""; im.loading = "lazy"; a.append(im); }
       a.append(el("strong", "", p.titulo), el("span", "", PROJETOS.frase(p)));
       grade.append(a);
     });

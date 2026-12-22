@@ -194,7 +194,7 @@ function desenhar() {
         // Guarda o endereço da página para ele não mudar se o nome mudar.
         if (p.titulo) p.slug ||= PROJETOS.slug(p.titulo);
         const fotos = (rotulo, chave, maximo) => campoFotos(rotulo, p, chave, maximo, p.legendas);
-        return [campo("Nome do projeto", p, "titulo"), marcar("Mostrar no site", p, "mostrar"), campoFoto("Capa", p, "capa"), campo("Frase de abertura", p, "frase", true), campo("Frase de destaque do conceito", p, "destaque", true),
+        return [campo("Nome do projeto", p, "titulo"), marcar("Mostrar no site", p, "mostrar"), campoFoto("Capa", p, "capa"), campoFoto("Imagem do cartão na página inicial (vazio = usa a capa)", p, "cartao"), campo("Frase de abertura", p, "frase", true), campo("Frase de destaque do conceito", p, "destaque", true),
           campo("Briefing", p, "briefing", true), campo("Público", p, "publico", true),
           fotos("Moodboard / pesquisa", "moodboard"), campo("Cores (ex.: Cru #F3EDDD)", p, "cores"),
           campo("Sobre os tecidos", p, "tecidosTexto", true), fotos("Fotos dos tecidos", "tecidos"),
