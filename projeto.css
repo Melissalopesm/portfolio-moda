@@ -35,6 +35,8 @@ body:not([data-tema="armarinho"]):not([data-tema="feira-de-domingo"]) .arte{disp
 .g.mosaico{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense}
 .g.mosaico figure:first-child{grid-area:span 2/span 2}
 .antes{margin:-20px 0 28px}
+/* Enquanto o conteúdo não chega, o rodapé fica fora da tela. */
+main:empty{min-height:100vh}
 figure{margin:0}.foto{display:block;position:relative;aspect-ratio:4/5;overflow:hidden;background:#fff}
 .foto.q{aspect-ratio:1}.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.foto.d img{object-fit:contain}
 .mosaico figure:first-child .foto{aspect-ratio:auto;height:calc(100% - var(--legenda,0px));min-height:100%}
