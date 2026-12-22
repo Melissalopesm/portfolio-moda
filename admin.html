@@ -5,10 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <title>Administração do portfólio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter+Tight:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
-  <h1>Meu portfólio</h1>
+  <header class="topo">
+    <h1>Meu portfólio</h1>
+    <p>Administração</p>
+    <div class="fita" aria-hidden="true"></div>
+  </header>
+  <main>
   <p id="aviso" role="status"></p>
 
   <form id="entrar" hidden>
@@ -18,6 +25,7 @@
   </form>
 
   <form id="painel" hidden>
+    <p class="dica">Toque em uma seção para abrir. Depois de mudar, clique em “Salvar no site”.</p>
     <div id="campos"></div>
     <div class="barra">
       <button>Salvar no site</button>
@@ -25,6 +33,8 @@
       <button type="button" id="sair" class="claro">Sair</button>
     </div>
   </form>
+
+  </main>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>

@@ -67,9 +67,17 @@ function campoFoto(rotulo, objeto, chave) {
 }
 
 function grupo(titulo, ...filhos) {
-  const g = el("fieldset");
-  g.append(el("legend", "", titulo), ...filhos);
+  const g = el("details"), miolo = el("div", "miolo");
+  miolo.append(...filhos);
+  g.append(el("summary", "", titulo), miolo);
   return g;
+}
+
+// Identifica cada seção pelo título dela e das seções em volta.
+function caminho(secao) {
+  const nomes = [];
+  for (let s = secao; s; s = s.parentElement.closest("details")) nomes.unshift(s.firstChild.textContent);
+  return nomes.join(" / ");
 }
 
 // Lista guardada como texto: uma linha (ou vírgula) por item.
@@ -93,6 +101,8 @@ function repetido(titulo, lista, campos, novo) {
 function desenhar() {
   for (const chave of ["colecoes", "processo", "experiencias", "formacoes", "habilidades"]) dados[chave] ||= [];
   dados.contato ||= {};
+  // Ao redesenhar, mantém aberto o que estava aberto e abre o que acabou de ser criado.
+  const antes = new Map([...document.querySelectorAll("#campos details")].map(s => [caminho(s), s.open]));
   const colecoes = dados.colecoes.map((c, i) => grupo("Projetos " + (i + 1),
     campo("Título", c, "nome"), campo("Etiqueta", c, "ano"),
     campo("Descrição", c, "descricao", true), campo("Materiais", c, "materiais"),
@@ -128,6 +138,8 @@ function desenhar() {
       campo("Instagram (sem @)", dados.contato, "instagram"),
       campo("LinkedIn (final do endereço)", dados.contato, "linkedin"),
       campo("Disponibilidade", dados.contato, "disponibilidade")));
+
+  if (antes.size) document.querySelectorAll("#campos details").forEach(s => { s.open = antes.get(caminho(s)) ?? true; });
 }
 
 // Só as fotos enviadas pela administração (as da pasta fotos/ do projeto ficam de fora).
