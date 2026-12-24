@@ -50,8 +50,8 @@ window.CONTEUDO = {
     { cargo: "Auxiliar de Expedição", empresa: "Metas Trading · Emili Modas", periodo: "Fev/2026 – Out/2026",
       itens: ["Fluxo de envio e recebimento com as oficinas parceiras", "Colantes com QR Code para rastreabilidade das peças", "Inspeção de peças com defeito e ordens de saída para conserto"] },
     { cargo: "Auxiliar de Aviamentos e Estilo", empresa: "Metas Trading · Emili Modas", periodo: "Set/2025 – Fev/2026",
-      itens: ["Modelagem e corte de tecidos; seleção de tecidos e aviamentos", "Fichas técnicas no CorelDRAW e etiquetas de composição", "Pesquisa de campo de tendências, tecidos e aviamentos"] },
-    { cargo: "Designer Gráfico", empresa: "Melissa Lopes", periodo: "Jan/2021 – Ago/2025",
+      itens: ["Acompanhamento de modelagem e corte; seleção de tecidos e aviamentos", "Fichas técnicas no CorelDRAW e etiquetas de composição", "Pesquisa de campo de tendências, tecidos e aviamentos"] },
+    { cargo: "Designer Gráfico", empresa: "Melissa Lopes", periodo: "Nov/2023 – Ago/2025",
       itens: ["Materiais para redes sociais, apresentações e institucionais", "Catálogo de coleções para varejo de moda", "Moodboards e interpretação de briefing"] },
     { cargo: "Assistente de backstage (freelance)", empresa: "Casa de Criadores · estilista Jorge Feitosa", periodo: "2019 – 2024",
       itens: ["Desfiles CDC52, reTRATOS, DEZemCAPSULAR e VER(E)A DOR", "Trocas rápidas de looks e organização de figurinos", "Assistência a modelos e produções editoriais"] },
@@ -67,7 +67,7 @@ window.CONTEUDO = {
     { curso: "Costureiro de Máquina Reta e Overloque", escola: "SENAI", periodo: "2013", nivel: "Curso" }
   ],
 
-  complementar: "Adobe Illustrator para Design de Moda (Domestika) · Artbook de Moda (Domestika) · Design de Estampária, Mila Petry (Domestika) · Excel do básico ao avançado (Udemy) · Inglês intermediário, EF SET 52/100 (B2) · Drawing Club, Renata Estefan (em andamento) · Moda Digital Pro 3.0, Estilista na Real (em andamento)",
+  complementar: "Adobe Illustrator para Design de Moda (Domestika) · Artbook de Moda (Domestika) · Design de Estamparia, Mila Petry (em andamento) · Excel do básico ao avançado (Udemy) · Inglês intermediário, EF SET 52/100 (B2) · Drawing Club, Renata Estefan (em andamento) · Moda Digital Pro 3.0, Estilista na Real (em andamento)",
 
   habilidades: ["Inglês", "Espanhol intermediário", "Corel Draw", "Illustrator", "Photoshop", "Canva", "Excel", "Pacote Office", "Lark", "Affinity", "Inkscape"],
 
