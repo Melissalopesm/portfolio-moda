@@ -67,9 +67,9 @@ window.CONTEUDO = {
     { curso: "Costureiro de Máquina Reta e Overloque", escola: "SENAI", periodo: "2013", nivel: "Curso" }
   ],
 
-  complementar: "Adobe Illustrator para Design de Moda (Domestika) · Artbook de Moda (Domestika) · Design de Estamparia, Mila Petry (em andamento) · Excel do básico ao avançado (Udemy) · Inglês intermediário, EF SET 52/100 (B2) · Drawing Club, Renata Estefan (em andamento) · Digital Moda Pro 3.0, Estilista na Real (em andamento)",
+  complementar: "Adobe Illustrator para Design de Moda (Domestika) · Artbook de Moda (Domestika) · Design de Estamparia, Mila Petry (em andamento) · Excel do básico ao avançado (Udemy) · Inglês intermediário, EF SET 52/100 (B2) · Drawing Club, Renata Estefan (em andamento) · Digital Moda Pro 3.0, Estilista na Real (em andamento) · Introdução ao design de moda em 3D no CLO (Domestika, em andamento) · Design de moda streetwear digital com CLO 3D e Cinema 4D (Domestika, em andamento)",
 
-  habilidades: ["Inglês", "Espanhol intermediário", "Corel Draw", "Illustrator", "Photoshop", "Canva", "Excel", "Pacote Office", "Lark", "Affinity", "Inkscape"],
+  habilidades: ["Inglês", "Espanhol intermediário", "Corel Draw", "Illustrator", "Photoshop", "Canva", "Excel", "Pacote Office", "Lark", "Affinity", "Inkscape", "CLO 3D (em aprendizado)"],
 
   fotoSobre: "fotos/retrato.jpg",
   sobre: "Gosto da parte em que a ideia vira peça: escolher o tecido, fechar a ficha, acompanhar a prova. Transito entre estilo e produção, e é aí que trabalho melhor. Próximo passo: Técnico em Modelagem pelo Senac.",
